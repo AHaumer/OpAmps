@@ -1,11 +1,13 @@
 within OpAmps.Examples;
 model Subtracter "Inverting subtracter"
   extends Modelica.Icons.Example;
+  parameter Real V0=15000.0 "No-load amplification";
   parameter SI.Voltage Vps=+15 "Positive supply";
   parameter SI.Voltage Vns=-15 "Negative supply";
-  parameter Real V0=15000.0 "No-load amplification";
+
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Frequency of input voltage";
+
   parameter Real k(final min=0)=1 "Desired amplification";
   parameter SI.Resistance R1=1000 "Resistance at inputs of OpAmp";
   parameter SI.Resistance R2=R1/k "Calculated resistance to reach desired amplification k";
@@ -26,11 +28,7 @@ model Subtracter "Inverting subtracter"
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={60,-20})));
-  OpAmpModels.OpAmpLimited          opAmp(
-    V0=V0,
-    final useSupply=false,
-    final Vps=Vps,
-    final Vns=Vns)
+  OpAmpModels.OpAmpLimited opAmp(V0=V0, Vps=Vps, Vns=Vns)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Modelica.Electrical.Analog.Basic.Resistor r11(final R=R1) annotation (
       Placement(transformation(extent={{-10,-10},{10,10}}, origin={-40,30})));

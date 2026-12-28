@@ -1,12 +1,13 @@
 within OpAmps.Examples;
 model Differentiator "Differentiating amplifier"
   extends Modelica.Icons.Example;
-  import Modelica.Constants.pi;
+  parameter Real V0=15000.0 "No-load amplification";
   parameter SI.Voltage Vps=+15 "Positive supply";
   parameter SI.Voltage Vns=-15 "Negative supply";
-  parameter Real V0=15000.0 "No-load amplification";
+
   parameter SI.Voltage Vin=2 "Amplitude of input voltage";
   parameter SI.Frequency f=5 "Frequency of input voltage";
+
   parameter Real k(final min=0)=2 "Desired amplification at frequency f";
   parameter SI.Resistance R=1000 "Resistance at output of OpAmp";
   parameter SI.Capacitance C=k/(2*pi*f*R) "Calculated capacitance to reach desired amplification k";
@@ -30,11 +31,7 @@ model Differentiator "Differentiating amplifier"
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={60,-20})));
-  OpAmpModels.OpAmpLimited          opAmp(
-    V0=V0,
-    final useSupply=false,
-    final Vps=Vps,
-    final Vns=Vns)
+  OpAmpModels.OpAmpLimited opAmp(V0=V0, Vps=Vps, Vns=Vns)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Modelica.Electrical.Analog.Basic.Resistor r(final R=R)
     annotation (Placement(transformation(extent={{10,20},{-10,40}})));

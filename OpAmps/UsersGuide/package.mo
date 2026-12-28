@@ -26,12 +26,12 @@ The OpAmp model is based on the following aaumptions:
 </table>
 <h4>Typical parameter values:</h4>
 <table>
-<tr><td>Value             </td><td>  LM324</td><td>  LM741</td><td>default</td><td>Unit</td></tr>
-<tr><td><code>V0  =</code></td><td>    100</td><td>    200</td><td>     15</td><td>V/mV</td></tr>
-<tr><td><code>G_BW=</code></td><td>   1.20</td><td>   1.50</td><td>   0.15</td><td>GHz </td></tr>
-<tr><td><code>fc  =</code></td><td>   12.0</td><td>    7.5</td><td>   10.0</td><td>Hz  </td></tr>
-<tr><td><code>Tau =</code></td><td>  13.26</td><td>  21.22</td><td>  15.91</td><td>ms  </td></tr>
-<tr><td>Slew rate =       </td><td>    0.5</td><td>    0.5</td><td>    0.1</td><td>V/&micro;s</td></tr>
+<tr><td>Value             </td><td>default</td><td>  LM324</td><td>  LM741</td><td> TL072</td><td>Unit</td></tr>
+<tr><td><code>V0  =</code></td><td>     15</td><td>    100</td><td>    200</td><td>    12</td><td>V/mV</td></tr>
+<tr><td><code>G_BW=</code></td><td>   0.15</td><td>   1.20</td><td>   1.50</td><td>   5.25</td><td>GHz </td></tr>
+<tr><td><code>fc  =</code></td><td>   10.0</td><td>   12.0</td><td>    7.5</td><td>   42.0</td><td>Hz  </td></tr>
+<tr><td><code>Tau =</code></td><td>  15.92</td><td>  13.26</td><td>  21.22</td><td>   3.79</td><td>ms  </td></tr>
+<tr><td>Slew rate =       </td><td>    0.1</td><td>    0.5</td><td>    0.5</td><td>   20.0</td><td>V/&micro;s</td></tr>
 </table>
 </html>"));
 end UsersGuide;

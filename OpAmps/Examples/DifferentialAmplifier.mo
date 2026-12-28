@@ -1,64 +1,63 @@
 within OpAmps.Examples;
 model DifferentialAmplifier "Differential amplifier"
   extends Modelica.Icons.Example;
-  parameter Utilities.DifferentialAmplifierData data
+  parameter DataRecords.DifferentialAmplifierData difAmpData
     "Parameters for source, OpAmp and measurement"
     annotation (Placement(transformation(extent={{50,10},{70,30}})));
   Modelica.Electrical.Analog.Sources.SineVoltage sourceVoltage1(
-    V=sqrt(2/3)*data.VSource,
+    V=sqrt(2/3)*difAmpData.VSource,
     phase=1.0471975511966,
-    f=data.fSource) annotation (Placement(transformation(
+    f=difAmpData.fSource) annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={-120,-40})));
   Modelica.Electrical.Analog.Sources.SineVoltage sourceVoltage2(
-    V=sqrt(2/3)*data.VSource,
+    V=sqrt(2/3)*difAmpData.VSource,
     phase=-1.0471975511966,
-    f=data.fSource) annotation (Placement(transformation(
+    f=difAmpData.fSource) annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={-100,-40})));
-  Modelica.Electrical.Analog.Basic.Resistor resistanceLoad(R=data.RLoad)
-    annotation (Placement(transformation(
-        extent={{-10,-10},{10,10}},
-        origin={-110,60})));
+  Modelica.Electrical.Analog.Basic.Resistor resistanceLoad(R=difAmpData.RLoad)
+    annotation (Placement(transformation(extent={{-10,-10},{10,10}}, origin={-110,
+            60})));
   Modelica.Electrical.Analog.Sensors.VoltageSensor voltageSensorSource
     annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=90,
         origin={-80,0})));
-  Modelica.Blocks.Math.Gain gain(k=-1/data.k)
+  Modelica.Blocks.Math.Gain gain(k=-1/difAmpData.k)
     annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
-  Modelica.Electrical.Analog.Basic.Resistor resistorGround(R=data.RGround,
-    i(start=0, fixed=false))
+  Modelica.Electrical.Analog.Basic.Resistor resistorGround(R=difAmpData.RGround,
+      i(start=0, fixed=false))
     annotation (Placement(transformation(extent={{-60,-70},{-40,-50}})));
-  OpAmpModels.OpAmpLimited          opAmp(
-    V0=data.V0,
+  OpAmpModels.OpAmpLimited opAmp(
+    V0=difAmpData.V0,
     useSupply=true,
-    Vps=+data.VSupply,
-    Vns=-data.VSupply)
+    Vps=difAmpData.Vps,
+    Vns=difAmpData.Vns)
     annotation (Placement(transformation(extent={{-20,-10},{0,10}})));
-  Modelica.Electrical.Analog.Basic.Resistor resistor1(R=data.R1,
-    i(start=0, fixed=false))
+  Modelica.Electrical.Analog.Basic.Resistor resistor1(R=difAmpData.R1, i(start=
+          0, fixed=false))
     annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
-  Modelica.Electrical.Analog.Basic.Resistor resistor2(R=data.R2,
-    i(start=0, fixed=false))
+  Modelica.Electrical.Analog.Basic.Resistor resistor2(R=difAmpData.R2, i(start=
+          0, fixed=false))
     annotation (Placement(transformation(extent={{-60,-40},{-40,-20}})));
-  Modelica.Electrical.Analog.Basic.Resistor resistor3(R=data.R3)
+  Modelica.Electrical.Analog.Basic.Resistor resistor3(R=difAmpData.R3)
     annotation (Placement(transformation(extent={{-20,20},{0,40}})));
-  Modelica.Electrical.Analog.Basic.Resistor resistor4(R=data.R4)
+  Modelica.Electrical.Analog.Basic.Resistor resistor4(R=difAmpData.R4)
     annotation (Placement(transformation(extent={{-20,-40},{0,-20}})));
-  Modelica.Electrical.Analog.Sources.ConstantVoltage positiveSupply(V=+data.VSupply)
-    annotation (Placement(transformation(
+  Modelica.Electrical.Analog.Sources.ConstantVoltage positiveSupply(V=
+        difAmpData.Vps) annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={40,-30})));
-  Modelica.Electrical.Analog.Sources.ConstantVoltage negativeSupply(V=-data.VSupply)
-    annotation (Placement(transformation(
+  Modelica.Electrical.Analog.Sources.ConstantVoltage negativeSupply(V=
+        difAmpData.Vns) annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={20,-30})));
-  Modelica.Electrical.Analog.Basic.Resistor resistanceInstrument(R=data.RInstrument)
+  Modelica.Electrical.Analog.Basic.Resistor resistanceInstrument(R=difAmpData.RInstrument)
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
@@ -68,7 +67,7 @@ model DifferentialAmplifier "Differential amplifier"
         extent={{10,-10},{-10,10}},
         rotation=90,
         origin={80,-30})));
-  Modelica.Blocks.Math.RootMeanSquare rootMeanSquare(f=data.fSource)
+  Modelica.Blocks.Math.RootMeanSquare rootMeanSquare(f=difAmpData.fSource)
     annotation (Placement(transformation(extent={{100,-40},{120,-20}})));
   Modelica.Electrical.Analog.Basic.Ground ground
     annotation (Placement(transformation(extent={{-120,-90},{-100,-70}})));

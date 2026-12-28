@@ -2,9 +2,10 @@ within OpAmps.Examples;
 model LCOscillator "LC oscillator"
   extends Modelica.Icons.Example;
   import Modelica.Constants.pi;
+  parameter Real V0=15000.0 "No-load amplification";
   parameter SI.Voltage Vps=+15 "Positive supply";
   parameter SI.Voltage Vns=-15 "Negative supply";
-  parameter Real V0=15000.0 "No-load amplification";
+
   parameter SI.Voltage VAmp=10 "Amplitude of output";
   parameter SI.Frequency f=1000 "Desired frequency";
   parameter Real A=1.001 "Amplification constant: A > 1 amplification, A = 1 pure sinusoidal oscillation, A < 0 damping";
@@ -14,10 +15,7 @@ model LCOscillator "LC oscillator"
   parameter SI.Resistance R1=10000.0 "Arbitrary high resistance";
   parameter SI.Resistance R2=(A - 1)*R1 "Calculated resistance to reach amplification A";
   parameter Real gamma=(1 - A)/(2*R*C) "Calculated characteristical parameter";
-  OpAmpModels.OpAmpLimited          opAmp(
-    V0=V0,
-    Vps=Vps,
-    Vns=Vns)
+  OpAmpModels.OpAmpLimited opAmp(V0=V0, Vps=Vps, Vns=Vns)
     annotation (Placement(transformation(extent={{-50,10},{-30,-10}})));
   Modelica.Electrical.Analog.Basic.Ground ground annotation (Placement(
         transformation(

@@ -2,6 +2,7 @@ within ;
 package OpAmps
   extends Modelica.Icons.Package;
   import Modelica.Units.SI;
+  import Modelica.Constants.pi;
 
   annotation (uses(Modelica(version="4.1.0")),
     version="1.x.x dev", versionDate="2026-xx-xx",

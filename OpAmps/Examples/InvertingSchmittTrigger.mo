@@ -1,17 +1,18 @@
 within OpAmps.Examples;
 model InvertingSchmittTrigger "Inverting Schmitt trigger with hysteresis"
   extends Modelica.Icons.Example;
+  parameter Real V0=15000.0 "No-load amplification";
   parameter SI.Voltage Vps=+15 "Positive supply";
   parameter SI.Voltage Vns=-15 "Negative supply";
-  parameter Real V0=15000.0 "No-load amplification";
+
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Frequency of input voltage";
+
   parameter SI.Voltage vHys=1 "(Positive) hysteresis voltage";
   parameter Real k=vHys/Vps "Auxiliary calculated parameter to be used in R2 calculation";
   parameter SI.Resistance R1=1000 "Arbitrary resistance";
   parameter SI.Resistance R2=(1 - k)/k*R1 "Calculated resistance to reach hysteresis voltage";
-  OpAmpModels.OpAmpLimited          opAmp(
-    V0=V0,                                Vps=Vps, Vns=Vns)
+  OpAmpModels.OpAmpLimited opAmp(V0=V0, Vps=Vps, Vns=Vns)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Modelica.Electrical.Analog.Basic.Ground ground
     annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));

@@ -82,16 +82,15 @@ equation
     dv = (V0*v_in - v_int)/Tau;
     //limit slew rate without smooth(0, ) to enforce events
     if alternativeSlewLimit then
-      dv_slew = smooth(0, if slewPos then +slewRate
-             elseif
-                 slewNeg then -slewRate else dv);
+      dv_slew = smooth(0, if slewPos then +slewRate elseif
+        slewNeg then -slewRate else dv);
     else
       dv_slew = min(slewRate, max(-slewRate, dv));
     end if;
     //first order with anti-windup (stop integrator)
     der(v_int)= if (satPos and dv_slew>0) or (satNeg and dv_slew<0) then 0
-           else
-             dv_slew;
+        else
+            dv_slew;
   else
     dv = 0;
     dv_slew = 0;

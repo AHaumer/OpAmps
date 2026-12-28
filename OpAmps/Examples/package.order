@@ -8,8 +8,9 @@ Differentiator
 Integrator
 LowPass
 HighPass
-DifferentialAmplifier
 VoltageFollower
+DifferentialAmplifier
+ControlCircuit
 Comparator
 LCOscillator
 InvertingSchmittTrigger
