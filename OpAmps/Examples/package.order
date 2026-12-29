@@ -13,7 +13,7 @@ DifferentialAmplifier
 ControlCircuit
 Comparator
 LCOscillator
-InvertingSchmittTrigger
 SchmittTrigger
+InvertingSchmittTrigger
 Multivibrator
 SignalGenerator

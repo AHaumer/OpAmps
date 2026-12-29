@@ -1,4 +1,4 @@
 within OpAmps;
-package DataRecords
+package DataRecords "Parameter records"
   extends Modelica.Icons.RecordsPackage;
 end DataRecords;

@@ -13,6 +13,7 @@ The OpAmp model is based on the following aaumptions:
 <li>Common mode rejection ratio is infinite.</li>
 <li>Offset voltage is zero.</li>
 <li>Output voltage is limited between positive and negative supply.</li>
+<li>This means, the headroom of minimum and maximum output voltage to negattive and positive supply is 0.</li>
 <li>Transient rise of the output voltage can be enabled and limited to given slew rate.</li>
 <li>This leads to frequency dependent open loop amplification.</li>
 </ul>

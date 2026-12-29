@@ -1,20 +1,15 @@
 within OpAmps.Examples;
 model Comparator "Comparator"
   extends Modelica.Icons.Example;
-  parameter Real V0=15000.0 "No-load amplification";
-  parameter SI.Voltage Vps=+15 "Positive supply";
-  parameter SI.Voltage Vns=-15 "Negative supply";
-
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Frequency of input voltage";
 
+  parameter SI.Voltage Vps=+15 "Positive supply";
+  parameter SI.Voltage Vns=-15 "Negative supply";
   parameter SI.Voltage Vref=0 "Reference voltage";
   parameter Real k=(Vref - Vns)/(Vps - Vns) "Calculated potentiometer ratio to reach Vref";
   parameter SI.Resistance R=1000 "Resistance of potentiometer";
-  OpAmpModels.OpAmpLimited opAmp(V0=V0, Vps=Vps, Vns=Vns)
-    annotation (Placement(transformation(extent={{-10,10},{10,-10}})));
-  Modelica.Electrical.Analog.Basic.Ground ground
-    annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
+  OpAmpModels.OpAmpLimited opAmp(useSupply=true) annotation (Placement(transformation(extent={{-10,10},{10,-10}})));
   Modelica.Electrical.Analog.Sources.TrapezoidVoltage vIn(
     rising=0.2/f,
     width=0.3/f,
@@ -32,14 +27,15 @@ model Comparator "Comparator"
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={60,-20})));
-  Modelica.Electrical.Analog.Basic.Potentiometer potentiometer(R=R, rConstant=
-       k) annotation (Placement(transformation(
-        extent={{-10,10},{10,-10}},
-        origin={-30,-30})));
-  Modelica.Electrical.Analog.Sources.SupplyVoltage supplyVoltage(Vps=Vps, Vns=
-       Vns) annotation (Placement(transformation(
+  Modelica.Electrical.Analog.Basic.Ground ground annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
+  Modelica.Electrical.Analog.Basic.Potentiometer potentiometer(R=R, rConstant=k) annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
-        origin={-30,-50})));
+        origin={-10,-40},
+        rotation=270)));
+  Modelica.Electrical.Analog.Sources.SupplyVoltage supplyVoltage(Vps=Vps, Vns=Vns) annotation (Placement(transformation(
+        extent={{10,10},{-10,-10}},
+        origin={10,-40},
+        rotation=90)));
 equation
   connect(vIn.p, opAmp.in_p) annotation (Line(
       points={{-60,10},{-60,20},{-20,20},{-20,6},{-10,6}},
@@ -50,17 +46,19 @@ equation
       points={{0,-80},{60,-80},{60,-30}},   color={0,0,255}));
   connect(ground.p, vIn.n) annotation (Line(
       points={{0,-80},{-60,-80},{-60,-10}},   color={0,0,255}));
-  connect(potentiometer.contact, opAmp.in_n) annotation (Line(
-      points={{-20,-20},{-20,-6},{-10,-6}},
-                               color={0,0,255}));
-  connect(potentiometer.pin_p, supplyVoltage.pin_p) annotation (Line(
-      points={{-40,-30},{-40,-50}}, color={0,0,255}));
-  connect(potentiometer.pin_n, supplyVoltage.pin_n) annotation (Line(
-      points={{-20,-30},{-20,-50}},
-                                color={0,0,255}));
   connect(ground.p, supplyVoltage.ground) annotation (Line(
-      points={{0,-80},{-30,-80},{-30,-50}},
+      points={{0,-80},{0,-40},{10,-40}},
                                     color={0,0,255}));
+  connect(potentiometer.contact, opAmp.in_n)
+    annotation (Line(points={{-20,-50},{-20,-6},{-10,-6}}, color={0,0,255}));
+  connect(supplyVoltage.pin_p, opAmp.s_p) annotation (Line(points={{10,-30},{10,
+          -20},{0,-20},{0,-10}}, color={0,0,255}));
+  connect(potentiometer.pin_n, supplyVoltage.pin_n) annotation (Line(points={{
+          -10,-50},{-10,-60},{10,-60},{10,-50}}, color={0,0,255}));
+  connect(potentiometer.pin_p, supplyVoltage.pin_p) annotation (Line(points={{
+          -10,-30},{-10,-20},{10,-20},{10,-30}}, color={0,0,255}));
+  connect(supplyVoltage.pin_n, opAmp.s_n) annotation (Line(points={{10,-50},{10,
+          -60},{30,-60},{30,20},{0,20},{0,10}}, color={0,0,255}));
   annotation (Documentation(info="<html>
 <p>This is a comparator. Resistance R1 can be chosen, resistance R2 is defined by the desired reference voltage Vref (between Vn and Vp). The output switches between Vn for input voltage &lt; Vref and Vp for input voltage &gt; Vref.</p>
 </html>"),

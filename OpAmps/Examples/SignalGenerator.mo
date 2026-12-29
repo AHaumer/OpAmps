@@ -2,20 +2,23 @@ within OpAmps.Examples;
 model SignalGenerator "Rectangle-Triangle generator"
   extends Modelica.Icons.Example;
   import Modelica.Constants.pi;
-  parameter Real V0=15000.0 "No-load amplification";
+  //opAmp1.enableOutputRise=true
   parameter SI.Voltage Vps=+15 "Positive supply";
   parameter SI.Voltage Vns=-15 "Negative supply";
-
-  //opAmp1.enableOutputRise=true
   parameter SI.Voltage VAmp=10 "Desired amplitude of output";
   parameter SI.Frequency f=10 "Desired frequency";
   parameter SI.Resistance R1=1000 "Arbitrary resistance for Schmitt trigger part";
   parameter SI.Resistance R2=R1*Vps/VAmp "Calculated resistance for Schmitt trigger to reach VAmp";
   parameter SI.Resistance R=1000 "Arbitrary resistance of integrator part";
   parameter SI.Capacitance C=Vps/VAmp/(4*f*R) "Calculated capacitance of integrator part to reach f";
-  OpAmpModels.OpAmpLimited  opAmp1(V0=V0, Vps=Vps, Vns=Vns,
-    enableOutputRise=true, initOpAmp =OpAmps.Types.InitOpAmp.LowerLimit)
-    annotation (Placement(transformation(extent={{-60,10},{-40,-10}})));
+  OpAmpModels.OpAmpLimited  opAmp1(Vps=Vps, Vns=Vns,
+    enableOutputRise=true, initOpAmp =OpAmps.Types.InitOpAmp.LowerLimit) annotation (Placement(transformation(extent={{-60,10},{-40,-10}})));
+  Modelica.Electrical.Analog.Sensors.VoltageSensor vOutRectangle annotation (
+      Placement(transformation(
+        extent={{-10,10},{10,-10}},
+        rotation=270,
+        origin={-30,-20})));
+  Utilities.HalfPeriod halfPeriod annotation (Placement(transformation(extent={{-10,-30},{10,-10}})));
   Modelica.Electrical.Analog.Basic.Resistor r2(R=R2, i(start=Vps/R2))
     annotation (Placement(transformation(
         extent={{10,10},{-10,-10}},
@@ -25,26 +28,17 @@ model SignalGenerator "Rectangle-Triangle generator"
         transformation(
         extent={{-10,-10},{10,10}},
         origin={-50,50})));
-  Modelica.Electrical.Analog.Basic.Ground ground
-    annotation (Placement(transformation(extent={{-10,-60},{10,-40}})));
-  OpAmpModels.OpAmpLimited opAmp2(V0=V0, Vps=Vps, Vns=Vns)
-    annotation (Placement(transformation(extent={{30,-10},{50,10}})));
-  Modelica.Electrical.Analog.Basic.Capacitor c(C=C, v(fixed=true, start=0))
-    annotation (Placement(transformation(extent={{50,20},{30,40}})));
-  Modelica.Electrical.Analog.Basic.Resistor r(R=R)
-    annotation (Placement(transformation(extent={{-10,20},{10,40}})));
-  Modelica.Electrical.Analog.Sensors.VoltageSensor vOutRectangle annotation (
-      Placement(transformation(
-        extent={{-10,10},{10,-10}},
-        rotation=270,
-        origin={-30,-20})));
+  Modelica.Electrical.Analog.Basic.Ground ground annotation (Placement(transformation(extent={{-10,-60},{10,-40}})));
+  OpAmpModels.OpAmpLimited opAmp2(Vps=Vps, Vns=Vns) annotation (Placement(transformation(extent={{30,-10},{50,10}})));
   Modelica.Electrical.Analog.Sensors.VoltageSensor vOutTriangle annotation (
       Placement(transformation(
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={60,-20})));
-  Utilities.HalfPeriod halfPeriod
-    annotation (Placement(transformation(extent={{-10,-30},{10,-10}})));
+  Modelica.Electrical.Analog.Basic.Capacitor c(C=C, v(fixed=true, start=0))
+    annotation (Placement(transformation(extent={{50,20},{30,40}})));
+  Modelica.Electrical.Analog.Basic.Resistor r(R=R)
+    annotation (Placement(transformation(extent={{-10,20},{10,40}})));
 equation
   connect(opAmp1.out, r2.n) annotation (Line(
       points={{-40,0},{-30,0},{-30,30},{-40,30}}, color={0,0,255}));

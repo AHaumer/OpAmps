@@ -2,8 +2,6 @@ within OpAmps.Examples;
 model HighPass "High-pass filter"
   extends Modelica.Icons.Example;
   parameter Real V0=15000.0 "No-load amplification";
-  parameter SI.Voltage Vps=+15 "Positive supply";
-  parameter SI.Voltage Vns=-15 "Negative supply";
 
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Frequency of input voltage";
@@ -34,14 +32,13 @@ model HighPass "High-pass filter"
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={-80,0})));
-  Modelica.Electrical.Analog.Basic.Capacitor c(v(fixed=true),
-                                               C=C)
+  Modelica.Electrical.Analog.Basic.Capacitor c(v(fixed=true), C=C)
     annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
   Modelica.Electrical.Analog.Basic.Resistor r1(R=R1)
     annotation (Placement(transformation(extent={{-50,20},{-30,40}})));
   Modelica.Electrical.Analog.Basic.Resistor r2(R=R2)
     annotation (Placement(transformation(extent={{10,20},{-10,40}})));
-  OpAmpModels.OpAmpLimited opAmp(V0=V0, Vps=Vps, Vns=Vns)
+  OpAmpModels.OpAmpLimited opAmp
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 equation
   connect(r2.p, opAmp.out)

@@ -32,28 +32,28 @@ model DifferentialAmplifier "Differential amplifier"
       i(start=0, fixed=false))
     annotation (Placement(transformation(extent={{-60,-70},{-40,-50}})));
   OpAmpModels.OpAmpLimited opAmp(
-    V0=difAmpData.V0,
+    opAmpData=difAmpData.opAmpData,
     useSupply=true,
     Vps=difAmpData.Vps,
     Vns=difAmpData.Vns)
     annotation (Placement(transformation(extent={{-20,-10},{0,10}})));
-  Modelica.Electrical.Analog.Basic.Resistor resistor1(R=difAmpData.R1, i(start=
-          0, fixed=false))
+  Modelica.Electrical.Analog.Basic.Resistor resistor1(R=difAmpData.R1,
+    i(start=0, fixed=false))
     annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
-  Modelica.Electrical.Analog.Basic.Resistor resistor2(R=difAmpData.R2, i(start=
-          0, fixed=false))
+  Modelica.Electrical.Analog.Basic.Resistor resistor2(R=difAmpData.R2,
+    i(start=0, fixed=false))
     annotation (Placement(transformation(extent={{-60,-40},{-40,-20}})));
   Modelica.Electrical.Analog.Basic.Resistor resistor3(R=difAmpData.R3)
     annotation (Placement(transformation(extent={{-20,20},{0,40}})));
   Modelica.Electrical.Analog.Basic.Resistor resistor4(R=difAmpData.R4)
     annotation (Placement(transformation(extent={{-20,-40},{0,-20}})));
-  Modelica.Electrical.Analog.Sources.ConstantVoltage positiveSupply(V=
-        difAmpData.Vps) annotation (Placement(transformation(
+  Modelica.Electrical.Analog.Sources.ConstantVoltage positiveSupply(
+    V=difAmpData.Vps) annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={40,-30})));
-  Modelica.Electrical.Analog.Sources.ConstantVoltage negativeSupply(V=
-        difAmpData.Vns) annotation (Placement(transformation(
+  Modelica.Electrical.Analog.Sources.ConstantVoltage negativeSupply(
+    V=difAmpData.Vns) annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={20,-30})));

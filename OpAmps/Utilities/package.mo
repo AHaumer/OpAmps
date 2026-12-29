@@ -1,4 +1,4 @@
 within OpAmps;
-package Utilities
+package Utilities "Utilities used in the examples"
   extends Modelica.Icons.UtilitiesPackage;
 end Utilities;

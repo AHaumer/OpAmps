@@ -1,29 +1,15 @@
 within OpAmps.Examples;
 model MeasureRiseTime "Measure riseTime as voltageFollower"
   extends Modelica.Icons.Example;
-  parameter Real V0=15000 "No-load amplification of opAmp";
-  parameter SI.Voltage Vps=+15 "Positive supply";
-  parameter SI.Voltage Vns=-15 "Negative supply";
-
   parameter SI.Voltage Vin=10 "Amplitude of input voltage";
-  parameter SI.Frequency G_BW=0.15E6 "Gain-bandwidth-product";
-  parameter SI.VoltageSlope slewRate=0.1E6 "Slew rate";
   parameter SI.Time tStart=0.001 "Start time of input step";
+
   discrete SI.Time t10(start=0) "Time when output reaches 10% Vin";
   discrete SI.Time t90(start=0) "Time when output reaches 90% Vin";
   SI.Time MeasuredRiseTime=if t90<=t10 then 0 else t90 - t10 "Rise time";
   SI.VoltageSlope MeasuredSlewRate=
     if MeasuredRiseTime<=0 then 0 else 0.8*Vin/MeasuredRiseTime "Measured slew rate";
-  OpAmpModels.OpAmpLimited opAmp(
-    V0=V0,
-    Vps=Vps,
-    Vns=Vns,
-    enableOutputRise=true,
-    G_BW=G_BW,
-    slewRate=slewRate)
-    annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
-  Modelica.Electrical.Analog.Basic.Ground ground
-    annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
+  OpAmpModels.OpAmpLimited opAmp(enableOutputRise=true) annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Modelica.Blocks.Sources.Pulse pulse(
     amplitude=Vin,
     width=50,
@@ -36,13 +22,16 @@ model MeasureRiseTime "Measure riseTime as voltageFollower"
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={-60,-30})));
-  Modelica.Electrical.Analog.Sensors.VoltageSensor vOut annotation (Placement(
+  Modelica.Electrical.Analog.Sensors.VoltageSensor vOut
+    annotation (Placement(
         transformation(
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={60,-20})));
   Modelica.Blocks.Continuous.Der der1
     annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
+  Modelica.Electrical.Analog.Basic.Ground ground
+    annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
 equation
   when vOut.v>=0.10*Vin then
     t10=time - tStart;

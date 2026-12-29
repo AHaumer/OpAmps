@@ -1,21 +1,16 @@
 within OpAmps.Examples;
 model SchmittTrigger "Schmitt trigger with hysteresis"
   extends Modelica.Icons.Example;
-  parameter Real V0=15000.0 "No-load amplification";
-  parameter SI.Voltage Vps=+15 "Positive supply";
-  parameter SI.Voltage Vns=-15 "Negative supply";
-
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Frequency of input voltage";
 
-  parameter SI.Voltage vHys=1 "(Positive) hysteresis voltage";
-  parameter Real k=vHys/Vps "Auxiliary calculated parameter to be used in R2 calculation";
+  parameter SI.Voltage Vps= +15 "Positive supply";
+  parameter SI.Voltage Vns=-Vps "Negative supply";
+  parameter SI.Voltage vHys(final min=0.001)=1 "(Positive=half) hysteresis voltage";
+  parameter Real k=2*vHys/(Vps - Vns) "Auxiliary calculated parameter to be used in R2 calculation";
   parameter SI.Resistance R1=1000 "Arbitrary resistance";
   parameter SI.Resistance R2=R1/k "Calculated resistance to reach hysteresis voltage";
-  OpAmpModels.OpAmpLimited opAmp(V0=V0, Vps=Vps, Vns=Vns)
-    annotation (Placement(transformation(extent={{-10,10},{10,-10}})));
-  Modelica.Electrical.Analog.Basic.Ground ground
-    annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
+  OpAmpModels.OpAmpLimited opAmp(Vps=Vps, Vns=Vns) annotation (Placement(transformation(extent={{-10,10},{10,-10}})));
   Modelica.Electrical.Analog.Sources.TrapezoidVoltage vIn(
     rising=0.2/f,
     width=0.3/f,
@@ -33,6 +28,8 @@ model SchmittTrigger "Schmitt trigger with hysteresis"
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={60,-20})));
+  Utilities.HalfPeriod halfPeriod annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
+  Modelica.Electrical.Analog.Basic.Ground ground annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
   Modelica.Electrical.Analog.Basic.Resistor r1(R=R1) annotation (Placement(
         transformation(
         extent={{-10,-10},{10,10}},
@@ -42,8 +39,6 @@ model SchmittTrigger "Schmitt trigger with hysteresis"
         extent={{10,10},{-10,-10}},
         rotation=180,
         origin={0,20})));
-  Utilities.HalfPeriod halfPeriod
-    annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
 equation
   connect(ground.p, vIn.n) annotation (Line(
       points={{0,-80},{-60,-80},{-60,-10}},   color={0,0,255}));

@@ -2,8 +2,6 @@ within OpAmps.Examples;
 model Adder "Inverting adder"
   extends Modelica.Icons.Example;
   parameter Real V0=15000.0 "No-load amplification";
-  parameter SI.Voltage Vps=+15 "Positive supply";
-  parameter SI.Voltage Vns=-15 "Negative supply";
 
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Frequency of input voltage";
@@ -13,6 +11,7 @@ model Adder "Inverting adder"
   parameter SI.Resistance R=1000 "Resistance at output of OpAmp";
   parameter SI.Resistance R1=R/k1 "Calculated resistance to reach desired weight 1";
   parameter SI.Resistance R2=R/k2 "Calculated resistance to reach desired weight 2";
+  OpAmpModels.OpAmpLimited opAmp annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Modelica.Electrical.Analog.Sources.SineVoltage vIn1(V=Vin, f=f) annotation
     (Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -28,20 +27,16 @@ model Adder "Inverting adder"
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={60,-20})));
-  Modelica.Electrical.Analog.Basic.Ground ground
-    annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
-  Modelica.Electrical.Analog.Basic.Resistor r2(final R=R2, i(start=0))
-                                                           annotation (
+  Modelica.Electrical.Analog.Basic.Ground ground annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
+  Modelica.Electrical.Analog.Basic.Resistor r(final R=R) annotation (
+    Placement(transformation(extent={{10,-10},{-10,10}}, origin={0,30})));
+  Modelica.Electrical.Analog.Basic.Resistor r1(final R=R1) annotation (
+    Placement(transformation(extent={{-10,-10},{10,10}}, origin={-40,60})));
+  Modelica.Electrical.Analog.Basic.Resistor r2(final R=R2, i(start=0)) annotation (
       Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=180,
         origin={-40,30})));
-  Modelica.Electrical.Analog.Basic.Resistor r1(final R=R1) annotation (
-      Placement(transformation(extent={{-10,-10},{10,10}}, origin={-40,60})));
-  Modelica.Electrical.Analog.Basic.Resistor r(final R=R) annotation (
-      Placement(transformation(extent={{10,-10},{-10,10}}, origin={0,30})));
-  OpAmpModels.OpAmpLimited opAmp(V0=V0, Vps=Vps, Vns=Vns)
-    annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 equation
   connect(opAmp.in_n, r.n) annotation (Line(points={{-10,6},{-20,6},{-20,30},{
           -10,30}}, color={0,0,255}));

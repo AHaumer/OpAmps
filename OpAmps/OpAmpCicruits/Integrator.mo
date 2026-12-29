@@ -1,7 +1,6 @@
 within OpAmps.OpAmpCicruits;
 model Integrator
-  extends BaseClasses.PartialOpAmpCircuit(v2(start=0), opAmp(v_in(fixed=true))
-                                                     );
+  extends BaseClasses.PartialOpAmpCircuit(v2(start=0), opAmp(v_in(fixed=true)));
   parameter Real k(final min=0)=1 "Desired amplification at frequency f";
   parameter SI.Frequency f "Frequency";
   parameter SI.Resistance R=1000 "Resistance at negative input of OpAmp";

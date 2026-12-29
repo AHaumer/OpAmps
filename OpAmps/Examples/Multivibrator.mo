@@ -1,27 +1,21 @@
 within OpAmps.Examples;
 model Multivibrator "Multivibrator with Schmitt trigger"
   extends Modelica.Icons.Example;
-  parameter Real V0=15000.0 "No-load amplification";
-  parameter SI.Voltage Vps=+15 "Positive supply";
-  parameter SI.Voltage Vns=-15 "Negative supply";
-
   //opAmp.enableOutputRise=true
   parameter SI.Frequency f=10 "Desired frequency";
   parameter SI.Resistance R1=1000 "Resistance 1 for adjusting the Schmitt trigger voltage level";
   parameter SI.Resistance R2=1000 "Resistance 2 for adjusting the Schmitt trigger voltage level";
   parameter SI.Resistance R=1000 "Arbitrary resistance";
   parameter SI.Capacitance C=1/f/(2*R*log(1 + 2*R1/R2)) "Calculated capacitance to reach the desired frequency f";
-  OpAmpModels.OpAmpLimited opAmp(V0=V0, Vps=Vps, Vns=Vns,
-    enableOutputRise=true,
-    initOpAmp=OpAmps.Types.InitOpAmp.LowerLimit)
-    annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
-  Modelica.Electrical.Analog.Basic.Ground ground
-    annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
+  OpAmpModels.OpAmpLimited opAmp(
+    enableOutputRise=true, initOpAmp=OpAmps.Types.InitOpAmp.LowerLimit) annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Modelica.Electrical.Analog.Sensors.VoltageSensor vOut annotation (Placement(
         transformation(
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={60,-20})));
+  Utilities.HalfPeriod halfPeriod annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
+  Modelica.Electrical.Analog.Basic.Ground ground annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
   Modelica.Electrical.Analog.Basic.Resistor r1(R=R1, i(start=0)) annotation (
       Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -38,8 +32,6 @@ model Multivibrator "Multivibrator with Schmitt trigger"
         extent={{10,-10},{-10,10}},
         rotation=90,
         origin={-40,-50})));
-  Utilities.HalfPeriod halfPeriod
-    annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
 equation
   connect(ground.p, r1.n) annotation (Line(
       points={{0,-80},{-20,-80},{-20,-60}},

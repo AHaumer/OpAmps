@@ -2,51 +2,36 @@ within OpAmps.Examples;
 model MeasureAmplification "Measure open loop amplification"
   extends Modelica.Icons.Example;
   import Modelica.Math.wrapAngle;
-  import Modelica.Utilities.Streams.print;
-  parameter Real V0=15000 "No-load amplification of opAmp";
-  parameter SI.Voltage Vps=+15 "Positive supply";
-  parameter SI.Voltage Vns=-15 "Negative supply";
-
   parameter SI.Voltage Vin=10 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Input frequency";
-  parameter SI.Frequency G_BW=0.15E6 "Gain-bandwidth-product";
-  parameter SI.Frequency fc=G_BW/V0 "Cut.off frequency";
-  parameter SI.VoltageSlope slewRate=0.1E6 "Slew rate";
+  final parameter Real V0=opAmp.opAmpData.V0 "No-load amplification of opAmp";
   parameter SI.Resistance RLo=10;
   parameter SI.Resistance RHi=1/(1/10E3 + 1/10E6);
   parameter Real k=RLo/(RLo + RHi) "Voltage divider";
   parameter SI.Voltage Vpeak=10 "Desired peak output";
   parameter SI.Voltage Vinp=Vpeak/V0/k "Input peak voltage";
+
   Real amp=if harmonicInp.y_rms>0 then harmonicOut.y_rms/harmonicInp.y_rms/V0/k else 0
     "Relative amplification w.r.t. V0";
-  Modelica.Units.SI.Angle phi(displayUnit="deg")=
+  SI.Angle phi(displayUnit="deg")=
     wrapAngle(if abs(harmonicOut.y_arg)>0 then
       (harmonicInp.y_arg - harmonicOut.y_arg + pi) else 0)
     "Phase shift between input and output + pi";
-  Modelica.Units.SI.Voltage vRef=-vInp.v*V0*k "Expected output";
-  Modelica.Electrical.Analog.Sensors.VoltageSensor vOut
-    annotation (Placement(
-        transformation(
-        extent={{-10,10},{10,-10}},
-        rotation=270,
-        origin={60,-20})));
+  SI.Voltage vRef=-vInp.v*V0*k "Expected output";
+  OpAmpModels.OpAmpLimited opAmp(enableOutputRise=true) annotation (Placement(transformation(extent={{10,-10},{30,10}})));
   Modelica.Electrical.Analog.Sensors.VoltageSensor vInp annotation (Placement(
         transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
       origin={-60,-20})));
-  OpAmpModels.OpAmpLimited opAmp(
-    V0=V0,
-    Vps=Vps,
-    Vns=Vns,
-    enableOutputRise=true,
-    G_BW=G_BW,
-    slewRate=slewRate)
-    annotation (Placement(transformation(extent={{10,-10},{30,10}})));
+  Modelica.Electrical.Analog.Sensors.VoltageSensor vOut annotation (Placement(
+        transformation(
+        extent={{-10,10},{10,-10}},
+        rotation=270,
+        origin={60,-20})));
   Modelica.Electrical.Analog.Basic.Ground ground
     annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
-  Modelica.Electrical.Analog.Sources.CosineVoltage
-                                                 vIn(V=Vinp,     f=f)
+  Modelica.Electrical.Analog.Sources.CosineVoltage vIn(V=Vinp, f=f)
     annotation (Placement(transformation(
         extent={{-10,10},{10,-10}},
         rotation=270,
@@ -57,12 +42,12 @@ model MeasureAmplification "Measure open loop amplification"
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={-20,-20})));
-  Modelica.Electrical.Analog.Basic.Resistor rHi(R=RHi)  annotation (Placement(
+  Modelica.Electrical.Analog.Basic.Resistor rHi(R=RHi)
+    annotation (Placement(
         transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={-20,20})));
-
   Modelica.Blocks.Math.Harmonic harmonicOut(f=f, k=1)
     annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
   Modelica.Blocks.Math.Harmonic harmonicInp(f=f, k=1)

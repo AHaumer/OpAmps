@@ -1,11 +1,14 @@
 within OpAmps.BaseClasses;
 partial model PartialOpAmpCircuit
   extends Modelica.Electrical.Analog.Interfaces.FourPin;
-  parameter Real V0=15000 "No-load amplification of opAmp";
-  parameter SI.Voltage Vps=+15 "Positive supply";
-  parameter SI.Voltage Vns=-15 "Negative supply";
+ parameter DataRecords.OpAmpData opAmpData
+    annotation (choicesAllMatching=true, Placement(transformation(extent={{60,60},{80,80}})));
+  parameter SI.Voltage Vps=+15 "Positive supply"
+    annotation(Dialog(group="Supply"));
+  parameter SI.Voltage Vns=-15 "Negative supply"
+    annotation(Dialog(group="Supply"));
   OpAmpModels.OpAmpLimited opAmp(
-    V0=V0,
+    opAmpData=opAmpData,
     Vps=Vps,
     Vns=Vns) annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 equation

@@ -1,29 +1,26 @@
 within OpAmps.OpAmpModels;
 model OpAmpLimited "Improved operational amplifier with limitation"
   import Modelica.Constants.pi;
-  parameter Real V0=15000.0 "No-load amplification";
+  parameter DataRecords.OpAmpData opAmpData
+    annotation (choicesAllMatching=true, Placement(transformation(extent={{60,60},{80,80}})));
   parameter Boolean useSupply=false
-    "Use supply pins (otherwise constant supply)" annotation (Evaluate=true);
+    "Use supply pins (otherwise constant supply)"
+    annotation (Evaluate=true, Dialog(group="Supply"));
   parameter SI.Voltage Vps=+15 "Positive supply voltage"
-    annotation (Dialog(enable=not useSupply));
+    annotation (Dialog(group="Supply", enable=not useSupply));
   parameter SI.Voltage Vns=-15 "Negative supply voltage"
-    annotation (Dialog(enable=not useSupply));
+    annotation (Dialog(group="Supply", enable=not useSupply));
   //Advanced settings
   parameter Boolean enableOutputRise=false "Enable rise of output voltage"
     annotation(Evaluate=true, Dialog(tab="Advanced"));
   parameter Boolean alternativeSlewLimit=false "Alternative handling"
     annotation(Evaluate=true, Dialog(tab="Advanced", enable=enableOutputRise));
-  parameter SI.Frequency G_BW=0.15E6 "Gain-bandwidth-product"
-    annotation (Dialog(tab="Advanced", enable=enableOutputRise));
-  parameter SI.Frequency fc=G_BW/V0 "Cut-off frequency (open loop)"
-    annotation (Dialog(tab="Advanced", enable=enableOutputRise));
-  parameter SI.Time Tau=1/(2*pi*fc) "Time constant of firstOrder rise"
-    annotation (Dialog(tab="Advanced", enable=enableOutputRise));
-  parameter SI.VoltageSlope slewRate=0.1E6 "Slew rate"
-    annotation (Dialog(tab="Advanced", enable=enableOutputRise));
+  final parameter Real V0=opAmpData.V0 "No-load amplification";
+  final parameter SI.Time Tau=opAmpData.Tau "Time constant of firstOrder rise";
+  final parameter SI.VoltageSlope slewRate=opAmpData.slewRate "Slew rate";
   parameter OpAmps.Types.InitOpAmp initOpAmp=OpAmps.Types.InitOpAmp.Linear
     "Initialization of firstOrder rise of output voltage"
-    annotation (Evaluate=true, Dialog(tab="Advanced", enable=enableOutputRise));
+    annotation (Evaluate=true, Dialog(group="Initialization", enable=enableOutputRise));
   //Indicate saturation and provide events without being involved in limitation
   Boolean satPos=v_int>=vps "Positive Saturation";
   Boolean satNeg=v_int<=vns "Negative Saturation";
@@ -89,7 +86,7 @@ equation
     end if;
     //first order with anti-windup (stop integrator)
     der(v_int)= if (satPos and dv_slew>0) or (satNeg and dv_slew<0) then 0
-        else
+                  else
             dv_slew;
   else
     dv = 0;
@@ -118,7 +115,11 @@ equation
         Line(points={{-50,-40},{-50,-60}}, color={0,0,255}),
         Line(points={{-60,-50},{-40,-50}}, color={0,0,255}),
         Line(points={{0,40},{0,100}}, color={0,0,255}, visible=useSupply),
-        Line(points={{0,-100},{0,-40}}, color={0,0,255}, visible=useSupply)}),
+        Line(points={{0,-100},{0,-40}}, color={0,0,255}, visible=useSupply),
+        Text(
+          extent={{-68,14},{40,-14}},
+          textColor={0,0,0},
+          textString="%opAmpData.part")}),
     Documentation(info="<html>
 <p>Operational amplifier with saturation:</p>
 <ul>

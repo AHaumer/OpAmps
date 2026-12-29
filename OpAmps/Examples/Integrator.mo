@@ -2,8 +2,6 @@ within OpAmps.Examples;
 model Integrator "Integrating amplifier"
   extends Modelica.Icons.Example;
   parameter Real V0=15000.0 "No-load amplification";
-  parameter SI.Voltage Vps=+15 "Positive supply";
-  parameter SI.Voltage Vns=-15 "Negative supply";
 
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Frequency of input voltage";
@@ -11,13 +9,7 @@ model Integrator "Integrating amplifier"
   parameter Real k(final min=0)=2 "Desired amplification at frequency f";
   parameter SI.Resistance R=1000 "Resistance at negative input of OpAmp";
   parameter SI.Capacitance C=1/k/(2*pi*f*R) "Calculated capacitance to reach desired amplification k";
-  Modelica.Electrical.Analog.Basic.Ground ground
-    annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
-  Modelica.Electrical.Analog.Sensors.VoltageSensor vOut annotation (Placement(
-        transformation(
-        extent={{-10,10},{10,-10}},
-        rotation=270,
-        origin={60,-20})));
+  OpAmpModels.OpAmpLimited opAmp annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Modelica.Electrical.Analog.Sources.TrapezoidVoltage vIn(
     V=2*Vin,
     rising=0.2/f,
@@ -31,12 +23,15 @@ model Integrator "Integrating amplifier"
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={-60,0})));
-  OpAmpModels.OpAmpLimited opAmp(V0=V0, Vps=Vps, Vns=Vns)
-    annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
-  Modelica.Electrical.Analog.Basic.Capacitor c(v(fixed=true, start=0),
-   final C=C)
+  Modelica.Electrical.Analog.Sensors.VoltageSensor vOut annotation (Placement(
+        transformation(
+        extent={{-10,10},{10,-10}},
+        rotation=270,
+        origin={60,-20})));
+  Modelica.Electrical.Analog.Basic.Ground ground annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
+  Modelica.Electrical.Analog.Basic.Capacitor c(C=C, v(fixed=true, start=0))
     annotation (Placement(transformation(extent={{10,20},{-10,40}})));
-  Modelica.Electrical.Analog.Basic.Resistor r(final R=R)
+  Modelica.Electrical.Analog.Basic.Resistor r(R=R)
     annotation (Placement(transformation(extent={{-50,20},{-30,40}})));
 equation
   connect(vIn.p, r.p)

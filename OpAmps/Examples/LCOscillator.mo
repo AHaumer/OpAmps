@@ -2,10 +2,6 @@ within OpAmps.Examples;
 model LCOscillator "LC oscillator"
   extends Modelica.Icons.Example;
   import Modelica.Constants.pi;
-  parameter Real V0=15000.0 "No-load amplification";
-  parameter SI.Voltage Vps=+15 "Positive supply";
-  parameter SI.Voltage Vns=-15 "Negative supply";
-
   parameter SI.Voltage VAmp=10 "Amplitude of output";
   parameter SI.Frequency f=1000 "Desired frequency";
   parameter Real A=1.001 "Amplification constant: A > 1 amplification, A = 1 pure sinusoidal oscillation, A < 0 damping";
@@ -15,23 +11,29 @@ model LCOscillator "LC oscillator"
   parameter SI.Resistance R1=10000.0 "Arbitrary high resistance";
   parameter SI.Resistance R2=(A - 1)*R1 "Calculated resistance to reach amplification A";
   parameter Real gamma=(1 - A)/(2*R*C) "Calculated characteristical parameter";
-  OpAmpModels.OpAmpLimited opAmp(V0=V0, Vps=Vps, Vns=Vns)
-    annotation (Placement(transformation(extent={{-50,10},{-30,-10}})));
+  OpAmpModels.OpAmpLimited opAmp annotation (Placement(transformation(extent={{-50,10},{-30,-10}})));
+  Modelica.Electrical.Analog.Sensors.VoltageSensor vOut annotation (Placement(
+        transformation(
+        extent={{-10,10},{10,-10}},
+        rotation=270,
+        origin={60,-20})));
+  Utilities.HalfPeriod halfPeriod annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
   Modelica.Electrical.Analog.Basic.Ground ground annotation (Placement(
         transformation(
         origin={20,-50},
         extent={{-10,-10},{10,10}})));
   Modelica.Electrical.Analog.Basic.Resistor r(R=R)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
+
+  Modelica.Electrical.Analog.Basic.Resistor r1(R=R1) annotation (Placement(
+        transformation(
+        extent={{-10,-10},{10,10}},
+      origin={0,-40})));
   Modelica.Electrical.Analog.Basic.Resistor r2(R=R2, i(start=0)) annotation (
       Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={-20,-20})));
-  Modelica.Electrical.Analog.Basic.Resistor r1(R=R1) annotation (Placement(
-        transformation(
-        extent={{-10,-10},{10,10}},
-        origin={0,-40})));
   Modelica.Electrical.Analog.Basic.Capacitor c(C=C, v(start=VAmp, fixed=true))
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -42,13 +44,6 @@ model LCOscillator "LC oscillator"
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={20,-20})));
-  Modelica.Electrical.Analog.Sensors.VoltageSensor vOut annotation (Placement(
-        transformation(
-        extent={{-10,10},{10,-10}},
-        rotation=270,
-        origin={60,-20})));
-  Utilities.HalfPeriod halfPeriod
-    annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
 equation
   connect(opAmp.out, r.p) annotation (Line(
       points={{-30,0},{-10,0}}, color={0,0,255}));
@@ -77,8 +72,17 @@ equation
   connect(vOut.v, halfPeriod.u)
     annotation (Line(points={{71,-20},{78,-20}}, color={0,0,127}));
   annotation (Documentation(info="<html>
-<p>This is an LC oscillator according to:</p>
+<p>This is a simple LC oscillator according to:</p>
 <p>U. Tietze and C. Schenk, Halbleiter-Schaltungstechnik (German), 11th edition, Springer 1999, Chapter 14.1</p>
+<h4>Note:</h4>
+<p>
+The damping resistance <code>R</code> and the resistance <code>R<sub>1</sub></code> are choosen arbitrarily.<br> 
+The amplification <code>A</code> should be near 1, the damping factor <code>&gamma;</code> results near 0.<br>
+Therefore a (nearly undamped) sinusoidal oscillation with <code>&omega;<sup>2</sup>=1/(L C)</code> appears at the output:<br>
+<code>v<sub>out</sub> = V<sub>Amp</sub> e<sup>-&gamma; t</sup> cos(&radic;(&omega;<sup>2</sup>-&gamma;<sup>2</sup>) t)</code>.<br>
+The oscillation is initialized by the initial voltage <code>V<sub>Amp</sub></code> of the capacitor, the inductor current starts at 0.<br>
+A real implementation would need measures to control the amplitude.
+</p>
 </html>"),
     experiment(
       StartTime=0,
