@@ -5,7 +5,7 @@ record OpAmpData "OpAmp parameters"
   parameter Real A_OL=100.0e3 "Open-loop amplification";
   parameter SI.Frequency G_BW=1.00E6 "Gain-bandwidth-product";
   parameter SI.Frequency fc=G_BW/A_OL "Cut-off frequency (open loop)";
-  parameter SI.Time Tau=1/(2*pi*fc) "Time constant of firstOrder rise";
+  parameter SI.Time Tau=1/(2*pi*fc) "Time constant of firstOrder output rise";
   parameter SI.VoltageSlope SR=0.5E6 "Slew rate";
   annotation(defaultComponentPrefixes="parameter", Icon(graphics={Rectangle(
           extent={{-70,-10},{70,-40}},

@@ -85,7 +85,8 @@ equation
     end if;
     //first order with anti-windup (stop integrator)
     der(v_int)= if (satPos and dv_slew>0) or (satNeg and dv_slew<0) then 0
-      else dv_slew;
+       else
+           dv_slew;
   else
     dv = 0;
     dv_slew = 0;
@@ -155,13 +156,16 @@ Intermediate voltage <code>v_int</code> is limited between positive supply and n
 </table>
 <h4>Typical parameter values:</h4>
 <table>
-<tr><td>Value             </td><td>  LM324</td><td>  LM741</td><td>default</td><td>Unit</td></tr>
-<tr><td><code>A_OL=</code></td><td>    100</td><td>    200</td><td>     15</td><td>V/mV</td></tr>
-<tr><td><code>G_BW=</code></td><td>   1.20</td><td>   1.50</td><td>   0.15</td><td>GHz </td></tr>
-<tr><td><code>fc  =</code></td><td>   12.0</td><td>    7.5</td><td>   10.0</td><td>Hz  </td></tr>
-<tr><td><code>Tau =</code></td><td>  13.26</td><td>  21.22</td><td>  15.91</td><td>ms  </td></tr>
-<tr><td>Slew rate =       </td><td>    0.5</td><td>    0.5</td><td>    0.1</td><td>V/&micro;s</td></tr>
+<tr><td>Value             </td><td>default</td><td>  LM324</td><td>  LM741</td><td>Unit</td></tr>
+<tr><td><code>A_OL=</code></td><td>    100</td><td>    100</td><td>    200</td><td>V/mV</td></tr>
+<tr><td><code>G_BW=</code></td><td>   1.00</td><td>   1.20</td><td>   1.50</td><td>GHz </td></tr>
+<tr><td><code>fc  =</code></td><td>   10.0</td><td>   12.0</td><td>    7.5</td><td>Hz  </td></tr>
+<tr><td><code>Tau =</code></td><td>  15.92</td><td>  13.26</td><td>  21.22</td><td>ms  </td></tr>
+<tr><td><code>SR  =</code></td><td>    0.5</td><td>    0.5</td><td>    0.5</td><td>V/&micro;s</td></tr>
 </table>
+<p>
+See: <a href=\"modelica://OpAmps.DataRecords.OpAmpData\">OpAmp data record</a>
+</p>
 <h4>Note about open-loop amplification</h4>
 <p>
 Open-loop amplification can be specified as <code>V/mV</code>. Just multiply by 1000 to get <code>A_OL</code>, e.g. <code>150,000 V/V = 150 V/mv</code><br>

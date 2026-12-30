@@ -9,6 +9,7 @@ annotation (Documentation(info="<html>
 <li>Naming of open-loop amplification changed to A_OL</li>
 <li>Naming if slew rate changed to SR</li>
 <li>Changed default parameters to more realistic values</li>
+<li>Added several OpAmp parameter sets</li>
 <li>Corrected example SchmittTrigger</li>
 </ul>
 
