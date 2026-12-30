@@ -6,8 +6,8 @@ annotation (Documentation(info="<html>
 
 <h5>Version 3.0.0, 2026-12-30</h5>
 <ul>
-<li>Naming of open-loop amplification changed to A_OL</li>
-<li>Naming if slew rate changed to SR</li>
+<li>Naming of parameter open-loop amplification changed to A_OL</li>
+<li>Naming of parameter slew rate changed to SR</li>
 <li>Changed default parameters to more realistic values</li>
 <li>Added several OpAmp parameter sets</li>
 <li>Corrected example SchmittTrigger</li>
