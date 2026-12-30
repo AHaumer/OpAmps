@@ -1,7 +1,6 @@
 within OpAmps.Examples;
 model LCOscillator "LC oscillator"
   extends Modelica.Icons.Example;
-  import Modelica.Constants.pi;
   parameter SI.Voltage VAmp=10 "Amplitude of output";
   parameter SI.Frequency f=1000 "Desired frequency";
   parameter Real A=1.001 "Amplification constant: A > 1 amplification, A = 1 pure sinusoidal oscillation, A < 0 damping";
@@ -17,7 +16,8 @@ model LCOscillator "LC oscillator"
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={60,-20})));
-  Utilities.HalfPeriod halfPeriod annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
+  Utilities.HalfPeriod halfPeriod
+    annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
   Modelica.Electrical.Analog.Basic.Ground ground annotation (Placement(
         transformation(
         origin={20,-50},

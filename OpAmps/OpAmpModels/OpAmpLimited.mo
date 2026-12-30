@@ -1,6 +1,5 @@
 within OpAmps.OpAmpModels;
 model OpAmpLimited "Improved operational amplifier with limitation"
-  import Modelica.Constants.pi;
   parameter DataRecords.OpAmpData opAmpData
     annotation (choicesAllMatching=true, Placement(transformation(extent={{60,60},{80,80}})));
   parameter Boolean useSupply=false
@@ -12,20 +11,20 @@ model OpAmpLimited "Improved operational amplifier with limitation"
     annotation (Dialog(group="Supply", enable=not useSupply));
   //Advanced settings
   parameter Boolean enableOutputRise=false "Enable rise of output voltage"
-    annotation(Evaluate=true, Dialog(tab="Advanced"));
+    annotation(Evaluate=true, Dialog(group="Advanced"));
   parameter Boolean alternativeSlewLimit=false "Alternative handling"
-    annotation(Evaluate=true, Dialog(tab="Advanced", enable=enableOutputRise));
-  final parameter Real V0=opAmpData.V0 "No-load amplification";
+    annotation(Evaluate=true, Dialog(group="Advanced", enable=enableOutputRise));
+  final parameter Real A_OL=opAmpData.A_OL "No-load amplification";
   final parameter SI.Time Tau=opAmpData.Tau "Time constant of firstOrder rise";
-  final parameter SI.VoltageSlope slewRate=opAmpData.slewRate "Slew rate";
+  final parameter SI.VoltageSlope SR=opAmpData.SR "Slew rate";
   parameter OpAmps.Types.InitOpAmp initOpAmp=OpAmps.Types.InitOpAmp.Linear
     "Initialization of firstOrder rise of output voltage"
     annotation (Evaluate=true, Dialog(group="Initialization", enable=enableOutputRise));
   //Indicate saturation and provide events without being involved in limitation
   Boolean satPos=v_int>=vps "Positive Saturation";
   Boolean satNeg=v_int<=vns "Negative Saturation";
-  Boolean slewPos=dv>=+slewRate "Pos. saturation of voltage rise";
-  Boolean slewNeg=dv<=-slewRate "Neg. saturation of voltage rise";
+  Boolean slewPos=dv>=+SR "Pos. saturation of voltage rise";
+  Boolean slewNeg=dv<=-SR "Neg. saturation of voltage rise";
   SI.Voltage vps "Positive supply voltage";
   SI.Voltage vns "Negative supply voltage";
   SI.Voltage v_in(start=0)=in_p.v - in_n.v "Input voltage difference";
@@ -62,7 +61,7 @@ initial equation
     elseif initOpAmp == OpAmps.Types.InitOpAmp.LowerLimit then
       v_int=vns;
     else
-      v_int=min(vps, max(vns, V0*v_in));
+      v_int=min(vps, max(vns, A_OL*v_in));
     end if;
   end if;
 equation
@@ -76,22 +75,21 @@ equation
   in_n.i = 0;
   //either output voltage rise or simple gain
   if enableOutputRise then
-    dv = (V0*v_in - v_int)/Tau;
+    dv = (A_OL*v_in - v_int)/Tau;
     //limit slew rate without smooth(0, ) to enforce events
     if alternativeSlewLimit then
-      dv_slew = smooth(0, if slewPos then +slewRate elseif
-        slewNeg then -slewRate else dv);
+      dv_slew = smooth(0, if slewPos then +SR elseif
+        slewNeg then -SR else dv);
     else
-      dv_slew = min(slewRate, max(-slewRate, dv));
+      dv_slew = min(SR, max(-SR, dv));
     end if;
     //first order with anti-windup (stop integrator)
     der(v_int)= if (satPos and dv_slew>0) or (satNeg and dv_slew<0) then 0
-                  else
-            dv_slew;
+      else dv_slew;
   else
     dv = 0;
     dv_slew = 0;
-    v_int = V0*v_in;
+    v_int = A_OL*v_in;
   end if;
   //saturation of output: satPos and satNeg trigger events
   v_out = smooth(0, min(vps, max(vns, v_int)));
@@ -136,7 +134,7 @@ equation
 In the first case the necessary power is drawn from an implicit internal supply, in the second case from the external supply.</p>
 <p>
 For most applications it is sufficient to use default settings <code>enableOutputRise=false</code> (default on the Advanced-tab).
-In this case the intermediate voltage <code>v_int</code> is simply <code>V0*v_in</code>.<br>
+In this case the intermediate voltage <code>v_int</code> is simply <code>A_OL*v_in</code>.<br>
 In some applications it might be necessary to set <code>enableOutputRise=true</code> 
 to let the intermediate voltage <code>v_int</code> rise according to a firstOrder with time constant <code>T</code> and limited slew rate.<br>
 The integration of <code>v_int</code> is stopped if either the positive supply voltage is reached and the voltage would continue to rise or 
@@ -149,16 +147,16 @@ Intermediate voltage <code>v_int</code> is limited between positive supply and n
 </p>
 <h4>Relationship between the parameters (which could be taken from manufacturer's datasheet):</h4>
 <table>
-<tr><td>Open-loop DC amplification    </td><td><code>V0</code></td></tr>
+<tr><td>Open-loop DC amplification    </td><td><code>A_OL</code></td></tr>
 <tr><td>Gain-bandwidth product        </td><td><code>G_BW</code></td></tr>
-<tr><td>Cut-off frequency (open loop) </td><td><code>fc = G_BW/V0</code></td></tr>
+<tr><td>Cut-off frequency (open loop) </td><td><code>fc = G_BW/A_OL</code></td></tr>
 <tr><td>Time constant of voltage rise </td><td><code>Tau = 1/(2*&pi;*fc)</code></td></tr>
-<tr><td>Slew rate                     </td><td><code>slewRate</code></td></tr>
+<tr><td>Slew rate                     </td><td><code>SR</code></td></tr>
 </table>
 <h4>Typical parameter values:</h4>
 <table>
 <tr><td>Value             </td><td>  LM324</td><td>  LM741</td><td>default</td><td>Unit</td></tr>
-<tr><td><code>V0  =</code></td><td>    100</td><td>    200</td><td>     15</td><td>V/mV</td></tr>
+<tr><td><code>A_OL=</code></td><td>    100</td><td>    200</td><td>     15</td><td>V/mV</td></tr>
 <tr><td><code>G_BW=</code></td><td>   1.20</td><td>   1.50</td><td>   0.15</td><td>GHz </td></tr>
 <tr><td><code>fc  =</code></td><td>   12.0</td><td>    7.5</td><td>   10.0</td><td>Hz  </td></tr>
 <tr><td><code>Tau =</code></td><td>  13.26</td><td>  21.22</td><td>  15.91</td><td>ms  </td></tr>
@@ -166,8 +164,8 @@ Intermediate voltage <code>v_int</code> is limited between positive supply and n
 </table>
 <h4>Note about open-loop amplification</h4>
 <p>
-Open-loop amplification can be specified as <code>V/mV</code>. Just multiply by 1000 to get <code>V0</code>, e.g. <code>150,000 V/V = 150 V/mv</code><br>
-Open-loop amplification can be specified as <code>dB</code>. Calculate <code>V0=10<sup>dB/20</sup></code>, e.g. <code>150 V/mV &wedgeq; 103.522 dB</code>
+Open-loop amplification can be specified as <code>V/mV</code>. Just multiply by 1000 to get <code>A_OL</code>, e.g. <code>150,000 V/V = 150 V/mv</code><br>
+Open-loop amplification can be specified as <code>dB</code>. Calculate <code>A_OL=10<sup>dB/20</sup></code>, e.g. <code>150 V/mV &wedgeq; 103.522 dB</code>
 </p>
 <h4>Initialization</h4>
 <p>
@@ -176,7 +174,7 @@ it is unlikely that it is necessary to change the start values and / or to decla
 </p>
 <p>
 If it is necessary to use <code>enableOutputRise=true</code>, it is essential to initialize intermediate voltage <code>v_int</code> correctly.<br>
-As a default, default initialization (<strong>Linear</strong>) is sufficient: <code>v_int = V0*v_in</code>.<br>
+As a default, default initialization (<strong>Linear</strong>) is sufficient: <code>v_int = A_OL*v_in</code>.<br>
 However, in some cases the initialization has more than one solution and it is desired to set
 <code>v_int</code> at the positive supply (<strong>UpperLimit</strong>) or
 <code>v_int</code> at the negative supply (<strong>LowerLimit</strong>).

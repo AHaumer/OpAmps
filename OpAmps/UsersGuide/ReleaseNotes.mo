@@ -4,6 +4,14 @@ extends Modelica.Icons.ReleaseNotes;
 
 annotation (Documentation(info="<html>
 
+<h5>Version 3.0.0, 2026-12-30</h5>
+<ul>
+<li>Naming of open-loop amplification changed to A_OL</li>
+<li>Naming if slew rate changed to SR</li>
+<li>Changed default parameters to more realistic values</li>
+<li>Corrected example SchmittTrigger</li>
+</ul>
+
 <h5>Version 2.0.0, 2026-12-29</h5>
 <ul>
 <li>Implemented OpAmpCircuits and ControlCircuit</li>

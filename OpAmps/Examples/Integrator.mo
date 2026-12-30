@@ -1,8 +1,6 @@
 within OpAmps.Examples;
 model Integrator "Integrating amplifier"
   extends Modelica.Icons.Example;
-  parameter Real V0=15000.0 "No-load amplification";
-
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Frequency of input voltage";
 

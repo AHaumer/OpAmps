@@ -11,8 +11,8 @@ HighPass
 VoltageFollower
 DifferentialAmplifier
 ControlCircuit
-Comparator
 LCOscillator
+Comparator
 SchmittTrigger
 InvertingSchmittTrigger
 Multivibrator

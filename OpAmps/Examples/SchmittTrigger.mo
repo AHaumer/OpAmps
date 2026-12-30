@@ -3,14 +3,16 @@ model SchmittTrigger "Schmitt trigger with hysteresis"
   extends Modelica.Icons.Example;
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Frequency of input voltage";
-
+  //opAmp.enableOutputRise=true
   parameter SI.Voltage Vps= +15 "Positive supply";
   parameter SI.Voltage Vns=-Vps "Negative supply";
-  parameter SI.Voltage vHys(final min=0.001)=1 "(Positive=half) hysteresis voltage";
+  parameter SI.Voltage vHys(final min=0.001)=2 "(Positive=half) hysteresis voltage";
   parameter Real k=2*vHys/(Vps - Vns) "Auxiliary calculated parameter to be used in R2 calculation";
   parameter SI.Resistance R1=1000 "Arbitrary resistance";
   parameter SI.Resistance R2=R1/k "Calculated resistance to reach hysteresis voltage";
-  OpAmpModels.OpAmpLimited opAmp(Vps=Vps, Vns=Vns) annotation (Placement(transformation(extent={{-10,10},{10,-10}})));
+  OpAmpModels.OpAmpLimited opAmp(Vps=Vps, Vns=Vns,
+    enableOutputRise=true)                         annotation (Placement(transformation(extent={{-10,-10},
+            {10,10}})));
   Modelica.Electrical.Analog.Sources.TrapezoidVoltage vIn(
     rising=0.2/f,
     width=0.3/f,
@@ -28,17 +30,18 @@ model SchmittTrigger "Schmitt trigger with hysteresis"
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={60,-20})));
-  Utilities.HalfPeriod halfPeriod annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
+  Utilities.HalfPeriod halfPeriod
+    annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
   Modelica.Electrical.Analog.Basic.Ground ground annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
   Modelica.Electrical.Analog.Basic.Resistor r1(R=R1) annotation (Placement(
         transformation(
         extent={{-10,-10},{10,10}},
-        origin={-38,20})));
+        origin={-38,30})));
   Modelica.Electrical.Analog.Basic.Resistor r2(R=R2) annotation (Placement(
         transformation(
         extent={{10,10},{-10,-10}},
         rotation=180,
-        origin={0,20})));
+        origin={0,30})));
 equation
   connect(ground.p, vIn.n) annotation (Line(
       points={{0,-80},{-60,-80},{-60,-10}},   color={0,0,255}));
@@ -47,18 +50,17 @@ equation
   connect(opAmp.out, vOut.p) annotation (Line(
       points={{10,0},{60,0},{60,-10}}, color={0,0,255}));
   connect(opAmp.out, r2.n) annotation (Line(
-      points={{10,0},{20,0},{20,20},{10,20}}, color={0,0,255}));
-  connect(r2.p, opAmp.in_p) annotation (Line(
-      points={{-10,20},{-20,20},{-20,6},{-10,6}},
-                                              color={0,0,255}));
+      points={{10,0},{20,0},{20,30},{10,30}}, color={0,0,255}));
   connect(r2.p, r1.n) annotation (Line(
-      points={{-10,20},{-28,20}},
+      points={{-10,30},{-28,30}},
                                 color={0,0,255}));
   connect(r1.p, vIn.p) annotation (Line(
-      points={{-48,20},{-60,20},{-60,10}}, color={0,0,255}));
+      points={{-48,30},{-60,30},{-60,10}}, color={0,0,255}));
   connect(vOut.v, halfPeriod.u)
     annotation (Line(points={{71,-20},{78,-20}}, color={0,0,127}));
-  connect(opAmp.in_n, vIn.n) annotation (Line(points={{-10,-6},{-20,-6},{-20,-80},
+  connect(opAmp.in_p, r1.n) annotation (Line(points={{-10,-6},{-20,-6},{-20,30},
+          {-28,30}}, color={0,0,255}));
+  connect(opAmp.in_n, vIn.n) annotation (Line(points={{-10,6},{-30,6},{-30,-80},
           {-60,-80},{-60,-10}}, color={0,0,255}));
   annotation (Documentation(info="<html>
 <p>This is a (non-inverting) Schmitt trigger. Resistance R1 can be chosen, resistance R2 is defined by the desired hysteresis. The output gets Vp for input voltage &gt; vHys and Vn for input voltage &lt; vHys*Vns/Vps.</p>
@@ -66,7 +68,7 @@ equation
 </html>"),
     experiment(
       StartTime=0,
-      StopTime=1,
+      StopTime=0.5,
       Tolerance=1e-006,
-      Interval=0.001));
+      Interval=0.0001));
 end SchmittTrigger;

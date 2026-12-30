@@ -3,14 +3,15 @@ model InvertingSchmittTrigger "Inverting Schmitt trigger with hysteresis"
   extends Modelica.Icons.Example;
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Frequency of input voltage";
-
+  //opAmp.enableOutputRise=true
   parameter SI.Voltage Vps= +15 "Positive supply";
   parameter SI.Voltage Vns=-Vps "Negative supply";
-  parameter SI.Voltage vHys(final min=0.001)=1 "(Positive=hals) hysteresis voltage";
+  parameter SI.Voltage vHys(final min=0.001)=2 "(Positive=hals) hysteresis voltage";
   parameter Real k=2*vHys/(Vps - Vns) "Auxiliary calculated parameter to be used in R2 calculation";
   parameter SI.Resistance R1=1000 "Arbitrary resistance";
   parameter SI.Resistance R2=(1/k - 1)*R1 "Calculated resistance to reach hysteresis voltage";
-  OpAmpModels.OpAmpLimited opAmp(Vps=Vps, Vns=Vns) annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
+  OpAmpModels.OpAmpLimited opAmp(Vps=Vps, Vns=Vns,
+    enableOutputRise=true)                         annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Modelica.Electrical.Analog.Sources.TrapezoidVoltage vIn(
     rising=0.2/f,
     width=0.3/f,
@@ -28,7 +29,8 @@ model InvertingSchmittTrigger "Inverting Schmitt trigger with hysteresis"
         extent={{-10,10},{10,-10}},
         rotation=270,
       origin={60,-20})));
-  Utilities.HalfPeriod halfPeriod annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
+  Utilities.HalfPeriod halfPeriod
+    annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
   Modelica.Electrical.Analog.Basic.Ground ground  annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
   Modelica.Electrical.Analog.Basic.Resistor r1(R=R1) annotation (Placement(
         transformation(
@@ -67,7 +69,7 @@ equation
 </html>"),
     experiment(
       StartTime=0,
-      StopTime=1,
+      StopTime=0.5,
       Tolerance=1e-006,
-      Interval=0.001));
+      Interval=0.0001));
 end InvertingSchmittTrigger;

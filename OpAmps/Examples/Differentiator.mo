@@ -1,8 +1,6 @@
 within OpAmps.Examples;
 model Differentiator "Differentiating amplifier"
   extends Modelica.Icons.Example;
-  parameter Real V0=15000.0 "No-load amplification";
-
   parameter SI.Voltage Vin=2 "Amplitude of input voltage";
   parameter SI.Frequency f=5 "Frequency of input voltage";
 

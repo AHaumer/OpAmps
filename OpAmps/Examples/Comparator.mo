@@ -60,7 +60,8 @@ equation
   connect(supplyVoltage.pin_n, opAmp.s_n) annotation (Line(points={{10,-50},{10,
           -60},{30,-60},{30,20},{0,20},{0,10}}, color={0,0,255}));
   annotation (Documentation(info="<html>
-<p>This is a comparator. Resistance R1 can be chosen, resistance R2 is defined by the desired reference voltage Vref (between Vn and Vp). The output switches between Vn for input voltage &lt; Vref and Vp for input voltage &gt; Vref.</p>
+<p>This is a comparator. Resistance R1 can be chosen, resistance R2 is defined by the desired reference voltage Vref (between Vns and Vps). 
+The output switches between Vns for input voltage &lt; Vref and Vps for input voltage &gt; Vref (without hysteresis).</p>
 </html>"),
     experiment(
       StartTime=0,

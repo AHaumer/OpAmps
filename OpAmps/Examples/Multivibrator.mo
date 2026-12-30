@@ -14,7 +14,8 @@ model Multivibrator "Multivibrator with Schmitt trigger"
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={60,-20})));
-  Utilities.HalfPeriod halfPeriod annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
+  Utilities.HalfPeriod halfPeriod
+    annotation (Placement(transformation(extent={{80,-30},{100,-10}})));
   Modelica.Electrical.Analog.Basic.Ground ground annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
   Modelica.Electrical.Analog.Basic.Resistor r1(R=R1, i(start=0)) annotation (
       Placement(transformation(

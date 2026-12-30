@@ -4,20 +4,20 @@ model MeasureAmplification "Measure open loop amplification"
   import Modelica.Math.wrapAngle;
   parameter SI.Voltage Vin=10 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Input frequency";
-  final parameter Real V0=opAmp.opAmpData.V0 "No-load amplification of opAmp";
+  final parameter Real A_OL=opAmp.opAmpData.A_OL "Open-loop amplification of opAmp";
   parameter SI.Resistance RLo=10;
   parameter SI.Resistance RHi=1/(1/10E3 + 1/10E6);
   parameter Real k=RLo/(RLo + RHi) "Voltage divider";
   parameter SI.Voltage Vpeak=10 "Desired peak output";
-  parameter SI.Voltage Vinp=Vpeak/V0/k "Input peak voltage";
+  parameter SI.Voltage Vinp=Vpeak/A_OL/k "Input peak voltage";
 
-  Real amp=if harmonicInp.y_rms>0 then harmonicOut.y_rms/harmonicInp.y_rms/V0/k else 0
-    "Relative amplification w.r.t. V0";
+  Real amp=if harmonicInp.y_rms>0 then harmonicOut.y_rms/harmonicInp.y_rms/A_OL/k else 0
+    "Relative amplification w.r.t. A_OL";
   SI.Angle phi(displayUnit="deg")=
     wrapAngle(if abs(harmonicOut.y_arg)>0 then
       (harmonicInp.y_arg - harmonicOut.y_arg + pi) else 0)
     "Phase shift between input and output + pi";
-  SI.Voltage vRef=-vInp.v*V0*k "Expected output";
+  SI.Voltage vRef=-vInp.v*A_OL*k "Expected output";
   OpAmpModels.OpAmpLimited opAmp(enableOutputRise=true) annotation (Placement(transformation(extent={{10,-10},{30,10}})));
   Modelica.Electrical.Analog.Sensors.VoltageSensor vInp annotation (Placement(
         transformation(

@@ -1,7 +1,6 @@
 within OpAmps.Examples;
 model SignalGenerator "Rectangle-Triangle generator"
   extends Modelica.Icons.Example;
-  import Modelica.Constants.pi;
   //opAmp1.enableOutputRise=true
   parameter SI.Voltage Vps=+15 "Positive supply";
   parameter SI.Voltage Vns=-15 "Negative supply";
@@ -18,7 +17,8 @@ model SignalGenerator "Rectangle-Triangle generator"
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={-30,-20})));
-  Utilities.HalfPeriod halfPeriod annotation (Placement(transformation(extent={{-10,-30},{10,-10}})));
+  Utilities.HalfPeriod halfPeriod
+    annotation (Placement(transformation(extent={{-10,-30},{10,-10}})));
   Modelica.Electrical.Analog.Basic.Resistor r2(R=R2, i(start=Vps/R2))
     annotation (Placement(transformation(
         extent={{10,10},{-10,-10}},
@@ -71,7 +71,8 @@ equation
   connect(vOutRectangle.v, halfPeriod.u)
     annotation (Line(points={{-19,-20},{-12,-20}}, color={0,0,127}));
   annotation (Documentation(info="<html>
-<p>This signal generator consists of a Schmitt trigger and an integrator. The output of the Schmitt trigger part opamp (opAmp1) is a rectangular signal with the amplitude VAmp and the frequency f.
+<p>This signal generator consists of a Schmitt trigger and an integrator. 
+The output of the Schmitt trigger part opamp (opAmp1) is a rectangular signal with the amplitude VAmp and the frequency f.
 The output of the integrator part opamp (opAmp2) is a triangular signal of also the amplitude Vamp and the frequency f.</p>
 <p>Source:</p>
 <p>U. Tietze and C. Schenk, Halbleiter-Schaltungstechnik (German), 11th edition, Springer 1999, Chapter 14.5.2</p>
