@@ -5,7 +5,7 @@ package OpAmps
   import Modelica.Constants.pi;
 
   annotation (uses(Modelica(version="4.1.0")),
-    version="3.0.0", versionDate="2026-12-30",
+    version="3.x.x dev", versionDate="202x-xx-xx",
     Icon(graphics={
         Polygon(
           points={{70,0},{-70,80},{-70,-80},{70,0}},
