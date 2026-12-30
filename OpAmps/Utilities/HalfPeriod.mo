@@ -5,6 +5,8 @@ block HalfPeriod "Detect half period of signal"
     annotation (Placement(transformation(extent={{-140,-20},{-100,20}})));
   discrete Modelica.Blocks.Interfaces.RealOutput y(start=0)
     annotation (Placement(transformation(extent={{100,-10},{120,10}})));
+  discrete Modelica.Blocks.Interfaces.BooleanOutput trg=change(uPos)
+    annotation (Placement(transformation(extent={{100,-70},{120,-50}})));
 protected
   discrete SI.Time t;
   Boolean uPos=u>=0;
