@@ -43,7 +43,7 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     experiment(
       StopTime=0.2,
-      Interval=0.00005,
+      Interval=0.001,
       Tolerance=1e-06),
     Documentation(info="<html>
 <p>
