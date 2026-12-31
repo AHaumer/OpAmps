@@ -1,5 +1,6 @@
 DifferentialAmplifier
-DemoInstrumentationAmplifier
+StrainGauge
+Pt100Measurement
 ControlCircuit
 DemoAntoniou
 LCOscillator

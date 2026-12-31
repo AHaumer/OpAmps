@@ -7,8 +7,10 @@ annotation (Documentation(info="<html>
 <h5>Version 3.x.x, 202x-xx-xx</h5>
 <ul>
 <li>Added some OpAmp parameter sets</li>
-<li>Added the Antoniou circuit (GIC, simulated inductor)</li>
-<li>Added the InstrumentationAmplifier</li>
+<li>Added Antoniou circuit (GIC, simulated inductor)</li>
+<li>Added InstrumentationAmplifier</li>
+<li>Added strain gauge measurement with InstrumentationAmplifier</li>
+<li>Added Pt100 measurement with constant current source and InstrumentationAmplifier</li>
 </ul>
 
 <h5>Version 3.0.0, 2026-12-30</h5>

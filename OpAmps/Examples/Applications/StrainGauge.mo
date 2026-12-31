@@ -1,5 +1,5 @@
 within OpAmps.Examples.Applications;
-model DemoInstrumentationAmplifier
+model StrainGauge
   extends Modelica.Icons.Example;
   OpAmpCicruits.InstrumentationAmplifier instrumentationAmplifier(G=500)
     annotation (Placement(transformation(extent={{30,-10},{50,10}})));
@@ -55,4 +55,4 @@ The (relative) strain is in the range of 0.1 .. 0.2 &percnt;.<br>
 The amplification of the instrumentation amplifier will be derated for higher frequencies of strain change.
 </p>
 </html>"));
-end DemoInstrumentationAmplifier;
+end StrainGauge;
