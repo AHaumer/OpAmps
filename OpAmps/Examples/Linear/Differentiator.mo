@@ -1,4 +1,4 @@
-within OpAmps.Examples;
+within OpAmps.Examples.Linear;
 model Differentiator "Differentiating amplifier"
   extends Modelica.Icons.Example;
   parameter SI.Voltage Vin=2 "Amplitude of input voltage";

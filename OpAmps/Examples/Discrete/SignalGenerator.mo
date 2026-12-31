@@ -1,4 +1,4 @@
-within OpAmps.Examples;
+within OpAmps.Examples.Discrete;
 model SignalGenerator "Rectangle-Triangle generator"
   extends Modelica.Icons.Example;
   //opAmp1.enableOutputRise=true

@@ -1,4 +1,4 @@
-within OpAmps.Examples;
+within OpAmps.Examples.Discrete;
 model Comparator "Comparator"
   extends Modelica.Icons.Example;
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";

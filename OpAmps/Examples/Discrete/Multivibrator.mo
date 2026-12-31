@@ -1,4 +1,4 @@
-within OpAmps.Examples;
+within OpAmps.Examples.Discrete;
 model Multivibrator "Multivibrator with Schmitt trigger"
   extends Modelica.Icons.Example;
   //opAmp.enableOutputRise=true

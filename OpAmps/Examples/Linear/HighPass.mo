@@ -1,4 +1,4 @@
-within OpAmps.Examples;
+within OpAmps.Examples.Linear;
 model HighPass "High-pass filter"
   extends Modelica.Icons.Example;
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";

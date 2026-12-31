@@ -1,4 +1,4 @@
-within OpAmps.Examples;
+within OpAmps.Examples.Applications;
 model ControlCircuit "Control circuit"
   extends Modelica.Icons.Example;
   parameter SI.Time T1=0.01 "Small time constant";

@@ -1,4 +1,4 @@
-within OpAmps.Examples;
+within OpAmps.Examples.Applications;
 model LCOscillator "LC oscillator"
   extends Modelica.Icons.Example;
   parameter SI.Voltage VAmp=10 "Amplitude of output";

@@ -1,4 +1,4 @@
-within OpAmps.Examples;
+within OpAmps.Examples.Applications;
 model DifferentialAmplifier "Differential amplifier"
   extends Modelica.Icons.Example;
   parameter DataRecords.DifferentialAmplifierData difAmpData

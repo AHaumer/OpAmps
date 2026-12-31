@@ -1,4 +1,4 @@
-within OpAmps.Examples;
+within OpAmps.Examples.Applications;
 model DemoAntoniou "Demonstrate simulated inductor"
   extends Modelica.Icons.Example;
   parameter SI.Voltage V=1 "Amplitude of RMS source";
