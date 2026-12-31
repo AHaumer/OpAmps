@@ -2,14 +2,13 @@ within OpAmps.Examples;
 model MeasureAmplification "Measure open loop amplification"
   extends Modelica.Icons.Example;
   import Modelica.Math.wrapAngle;
-  parameter SI.Voltage Vin=10 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Input frequency";
+  parameter SI.Voltage Vpeak=10 "Desired peak output";
+  parameter SI.Voltage Vinp=Vpeak/A_OL/k "Input peak voltage";
   final parameter Real A_OL=opAmp.opAmpData.A_OL "Open-loop amplification of opAmp";
   parameter SI.Resistance RLo=10;
   parameter SI.Resistance RHi=1/(1/10E3 + 1/10E6);
   parameter Real k=RLo/(RLo + RHi) "Voltage divider";
-  parameter SI.Voltage Vpeak=10 "Desired peak output";
-  parameter SI.Voltage Vinp=Vpeak/A_OL/k "Input peak voltage";
 
   Real amp=if harmonicInp.y_rms>0 then harmonicOut.y_rms/harmonicInp.y_rms/A_OL/k else 0
     "Relative amplification w.r.t. A_OL";
@@ -64,19 +63,22 @@ equation
   connect(rLo.n, vIn.n) annotation (Line(points={{-20,-30},{-20,-40},{-40,-40},{
           -40,-30}}, color={0,0,255}));
   connect(vIn.p, rHi.p)
-    annotation (Line(points={{-40,-10},{-40,30},{-20,30}}, color={0,0,255}));
+    annotation (Line(points={{-40,-10},{-40,40},{-20,40},{-20,30}},
+                                                           color={0,0,255}));
   connect(rHi.n, rLo.p)
     annotation (Line(points={{-20,10},{-20,-10}}, color={0,0,255}));
   connect(opAmp.in_n, rLo.p)
-    annotation (Line(points={{10,6},{-20,6},{-20,-10}},  color={0,0,255}));
+    annotation (Line(points={{10,6},{0,6},{0,0},{-20,0},{-20,-10}},
+                                                         color={0,0,255}));
   connect(vInp.n, vIn.n) annotation (Line(points={{-60,-30},{-60,-40},{-40,-40},
           {-40,-30}}, color={0,0,255}));
   connect(vOut.v, harmonicOut.u)
     annotation (Line(points={{71,-20},{78,-20}}, color={0,0,127}));
   connect(harmonicInp.u, vInp.v)
     annotation (Line(points={{-78,-20},{-71,-20}}, color={0,0,127}));
-  connect(vInp.p, rHi.p) annotation (Line(points={{-60,-10},{-60,0},{-40,0},{-40,
-          30},{-20,30}}, color={0,0,255}));
+  connect(vInp.p, rHi.p) annotation (Line(points={{-60,-10},{-60,0},{-40,0},{
+          -40,40},{-20,40},{-20,30}},
+                         color={0,0,255}));
   annotation (Documentation(info="<html>
 <p>
     This is a - due to low input voltage - rather theoretical measurement of amplilfication dependent of input frequency <code>f</code>.

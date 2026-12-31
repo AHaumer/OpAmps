@@ -8,6 +8,7 @@ annotation (Documentation(info="<html>
 <ul>
 <li>Added some OpAmp parameter sets</li>
 <li>Added the Antoniou circuit (GIC, simulated inductor)</li>
+<li>Added the InstrumentationAmplifier</li>
 </ul>
 
 <h5>Version 3.0.0, 2026-12-30</h5>
