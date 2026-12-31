@@ -80,5 +80,13 @@ equation
         Line(points={{0,12},{0,28}},  color={0,0,255},
           rotation=270,
           origin={-20,-90})}),                                   Diagram(
-        coordinateSystem(preserveAspectRatio=false)));
+        coordinateSystem(preserveAspectRatio=false)),
+    Documentation(info="<html>
+<p>
+This is a current source to be used on Pt100 temperature measurements.<br>
+The OpAmp controls his output such way, that the differential input voltage is nearly zero.<br>
+The differential input voltage is the difference between the voltage drop of the output current (coming back at the other connector from the Pt100) 
+across the reference resistor and the reference voltage. Therefore the output current applied to the Pt100 is constant.
+</p>
+</html>"));
 end CurrentSource;

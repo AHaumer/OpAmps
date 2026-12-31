@@ -81,7 +81,7 @@ equation
                          color={0,0,255}));
   annotation (Documentation(info="<html>
 <p>
-    This is a - due to low input voltage - rather theoretical measurement of amplilfication dependent of input frequency <code>f</code>.
+This is a - due to low input voltage - rather theoretical measurement of amplilfication dependent of input frequency <code>f</code>.
 </p>
 <h4>Note:</h4>
 <p>

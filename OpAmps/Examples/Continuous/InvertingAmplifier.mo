@@ -1,12 +1,12 @@
-within OpAmps.Examples.Linear;
-model Integrator "Integrating amplifier"
+within OpAmps.Examples.Continuous;
+model InvertingAmplifier "Inverting amplifier"
   extends Modelica.Icons.Example;
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";
   parameter SI.Frequency f=10 "Frequency of input voltage";
 
-  parameter Real k(final min=0)=2 "Desired amplification at frequency f";
-  parameter SI.Resistance R=1000 "Resistance at negative input of OpAmp";
-  parameter SI.Capacitance C=1/k/(2*pi*f*R) "Calculated capacitance to reach desired amplification k";
+  parameter Real k=2 "Amplification";
+  parameter SI.Resistance R1=1000 "Resistance at negative pin";
+  parameter SI.Resistance R2=k*R1 "Calculated resistance to reach desired amplification k";
   OpAmpModels.OpAmpLimited opAmp annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Modelica.Electrical.Analog.Sources.TrapezoidVoltage vIn(
     V=2*Vin,
@@ -25,35 +25,42 @@ model Integrator "Integrating amplifier"
         transformation(
         extent={{-10,10},{10,-10}},
         rotation=270,
-        origin={60,-20})));
+      origin={60,-20})));
   Modelica.Electrical.Analog.Basic.Ground ground annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
-  Modelica.Electrical.Analog.Basic.Capacitor c(C=C, v(fixed=true, start=0))
-    annotation (Placement(transformation(extent={{10,20},{-10,40}})));
-  Modelica.Electrical.Analog.Basic.Resistor r(R=R)
-    annotation (Placement(transformation(extent={{-50,20},{-30,40}})));
+  Modelica.Electrical.Analog.Basic.Resistor r1(final R=R1) annotation (
+      Placement(transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=0,
+        origin={-40,30})));
+  Modelica.Electrical.Analog.Basic.Resistor r2(final R=R2) annotation (
+      Placement(transformation(
+        extent={{-10,10},{10,-10}},
+        rotation=180,
+        origin={0,30})));
 equation
-  connect(vIn.p, r.p)
+  connect(opAmp.out, r2.p)
+    annotation (Line(points={{10,0},{20,0},{20,30},{10,30}}, color={0,0,255}));
+  connect(opAmp.in_n, r1.n) annotation (Line(points={{-10,6},{-20,6},{-20,30},{
+          -30,30}}, color={0,0,255}));
+  connect(r2.n, r1.n)
+    annotation (Line(points={{-10,30},{-30,30}}, color={0,0,255}));
+  connect(vIn.p, r1.p)
     annotation (Line(points={{-60,10},{-60,30},{-50,30}}, color={0,0,255}));
-  connect(r.n, c.n)
-    annotation (Line(points={{-30,30},{-10,30}}, color={0,0,255}));
-  connect(opAmp.in_n, c.n) annotation (Line(points={{-10,6},{-20,6},{-20,30},{-10,
-          30}}, color={0,0,255}));
-  connect(c.p, opAmp.out)
-    annotation (Line(points={{10,30},{20,30},{20,0},{10,0}}, color={0,0,255}));
   connect(opAmp.in_p, ground.p) annotation (Line(points={{-10,-6},{-20,-6},{-20,
           -80},{0,-80}}, color={0,0,255}));
   connect(ground.p, vIn.n)
     annotation (Line(points={{0,-80},{-60,-80},{-60,-10}}, color={0,0,255}));
-  connect(ground.p, vOut.n)
-    annotation (Line(points={{0,-80},{60,-80},{60,-30}}, color={0,0,255}));
   connect(opAmp.out, vOut.p)
     annotation (Line(points={{10,0},{60,0},{60,-10}}, color={0,0,255}));
-  annotation (Documentation(info="<html>
-<p>This is an (inverting) integrating amplifier. Resistance R can be chosen, capacitance C is defined by the desired time constant resp. frequency.</p>
+  connect(ground.p, vOut.n)
+    annotation (Line(points={{0,-80},{60,-80},{60,-30}}, color={0,0,255}));
+  annotation (
+    Documentation(info="<html>
+<p>This is an inverting amplifier.</p>
 </html>"),
     experiment(
       StartTime=0,
       StopTime=1,
       Tolerance=1e-006,
       Interval=0.001));
-end Integrator;
+end InvertingAmplifier;

@@ -47,6 +47,9 @@ equation
       StopTime=0.1,
       Interval=0.0001,
       Tolerance=1e-06), Documentation(info="<html>
+<p>
+The Antoniou replecement for an inductor could be used in the LCOscillator.
+</p>
 <h4>Note:</h4>
 <p>
 Source voltage is limited to avoid saturation of the 2 OpAmps used in the Anoniou circuit.

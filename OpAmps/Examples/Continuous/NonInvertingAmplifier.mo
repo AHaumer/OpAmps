@@ -1,4 +1,4 @@
-within OpAmps.Examples.Linear;
+within OpAmps.Examples.Continuous;
 model NonInvertingAmplifier "Non-inverting amplifier"
   extends Modelica.Icons.Example;
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";

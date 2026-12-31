@@ -1,12 +1,12 @@
-within OpAmps.Examples.Linear;
-model Differentiator "Differentiating amplifier"
+within OpAmps.Examples.Continuous;
+model Integrator "Integrating amplifier"
   extends Modelica.Icons.Example;
-  parameter SI.Voltage Vin=2 "Amplitude of input voltage";
-  parameter SI.Frequency f=5 "Frequency of input voltage";
+  parameter SI.Voltage Vin=5 "Amplitude of input voltage";
+  parameter SI.Frequency f=10 "Frequency of input voltage";
 
   parameter Real k(final min=0)=2 "Desired amplification at frequency f";
-  parameter SI.Resistance R=1000 "Resistance at output of OpAmp";
-  parameter SI.Capacitance C=k/(2*pi*f*R) "Calculated capacitance to reach desired amplification k";
+  parameter SI.Resistance R=1000 "Resistance at negative input of OpAmp";
+  parameter SI.Capacitance C=1/k/(2*pi*f*R) "Calculated capacitance to reach desired amplification k";
   OpAmpModels.OpAmpLimited opAmp annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Modelica.Electrical.Analog.Sources.TrapezoidVoltage vIn(
     V=2*Vin,
@@ -27,40 +27,33 @@ model Differentiator "Differentiating amplifier"
         rotation=270,
         origin={60,-20})));
   Modelica.Electrical.Analog.Basic.Ground ground annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
-  Modelica.Electrical.Analog.Basic.Resistor r(R=R)
+  Modelica.Electrical.Analog.Basic.Capacitor c(C=C, v(fixed=true, start=0))
     annotation (Placement(transformation(extent={{10,20},{-10,40}})));
-  Modelica.Electrical.Analog.Basic.Capacitor c(C=C, v(fixed=true, start=2))
+  Modelica.Electrical.Analog.Basic.Resistor r(R=R)
     annotation (Placement(transformation(extent={{-50,20},{-30,40}})));
 equation
-  connect(opAmp.out, r.p)
-    annotation (Line(points={{10,0},{20,0},{20,30},{10,30}}, color={0,0,255}));
-  connect(opAmp.out, vOut.p)
-    annotation (Line(points={{10,0},{60,0},{60,-10}}, color={0,0,255}));
-  connect(vIn.p, c.p)
+  connect(vIn.p, r.p)
     annotation (Line(points={{-60,10},{-60,30},{-50,30}}, color={0,0,255}));
-  connect(c.n, opAmp.in_n) annotation (Line(points={{-30,30},{-20,30},{-20,6},{-10,
-          6}}, color={0,0,255}));
-  connect(c.n, r.n)
+  connect(r.n, c.n)
     annotation (Line(points={{-30,30},{-10,30}}, color={0,0,255}));
+  connect(opAmp.in_n, c.n) annotation (Line(points={{-10,6},{-20,6},{-20,30},{-10,
+          30}}, color={0,0,255}));
+  connect(c.p, opAmp.out)
+    annotation (Line(points={{10,30},{20,30},{20,0},{10,0}}, color={0,0,255}));
   connect(opAmp.in_p, ground.p) annotation (Line(points={{-10,-6},{-20,-6},{-20,
           -80},{0,-80}}, color={0,0,255}));
   connect(ground.p, vIn.n)
     annotation (Line(points={{0,-80},{-60,-80},{-60,-10}}, color={0,0,255}));
   connect(ground.p, vOut.n)
     annotation (Line(points={{0,-80},{60,-80},{60,-30}}, color={0,0,255}));
+  connect(opAmp.out, vOut.p)
+    annotation (Line(points={{10,0},{60,0},{60,-10}}, color={0,0,255}));
   annotation (Documentation(info="<html>
-<p>This is a (inverting) differentiating amplifier. Resistance R can be chosen, capacitance C is defined by the desired time constant resp. frequency.</p>
-<h4>Note</h4>
-<p>
-A true differentiator requires additional components, such as a damping resistor at the input and a noise-filtering capacitor 
-in parallel with the resistor in the feedback branch.<br>
-Therefore, it is not recommend to use the advanced option <code>enableOutputRise = true</code> with this basic circuit, 
-since this could induce unwanted oscillations.
-</p>
+<p>This is an (inverting) integrating amplifier. Resistance R can be chosen, capacitance C is defined by the desired time constant resp. frequency.</p>
 </html>"),
     experiment(
       StartTime=0,
       StopTime=1,
       Tolerance=1e-006,
       Interval=0.001));
-end Differentiator;
+end Integrator;

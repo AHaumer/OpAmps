@@ -130,5 +130,12 @@ equation
           extent={{66,-80},{72,-90}},
           lineColor={0,0,255},
           fillColor={0,0,255},
-          fillPattern=FillPattern.Solid)}));
+          fillPattern=FillPattern.Solid)}), Documentation(info="<html>
+<p>
+Thhis is a model for a strain gauge full bridge. 
+The influence of the elongation at the input <code>eps</code> is positive on the upper left and lower right, 
+and negative on the upper right and lower left resistor.<br>
+Meaningful elongation is up to 0.2 &percnt;. 
+</p>
+</html>"));
 end SgFullBridge;

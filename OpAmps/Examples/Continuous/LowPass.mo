@@ -1,4 +1,4 @@
-within OpAmps.Examples.Linear;
+within OpAmps.Examples.Continuous;
 model LowPass "Low-pass filter"
   extends Modelica.Icons.Example;
   parameter SI.Voltage Vin=5 "Amplitude of input voltage";

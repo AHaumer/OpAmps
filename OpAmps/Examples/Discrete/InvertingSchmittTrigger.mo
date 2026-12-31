@@ -79,7 +79,7 @@ equation
   connect(halfPeriod.trg, triggeredSampler.trigger) annotation (Line(points={{
           81,-26},{90,-26},{90,-100},{-30,-100},{-30,-61.8}}, color={255,0,255}));
   annotation (Documentation(info="<html>
-<p>This is a (inverting) Schmitt trigger. Resistance R1 can be chosen, resistance R2 is defined by the desired hysteresis. The output gets Vn for input voltage &gt; 0 + vHys and Vp for input voltage &lt; vHys*Vns/Vps.</p>
+<p>This is an (inverting) Schmitt trigger. Resistance R1 can be chosen, resistance R2 is defined by the desired hysteresis. The output gets Vn for input voltage &gt; 0 + vHys and Vp for input voltage &lt; vHys*Vns/Vps.</p>
 <p>The example is taken from: U. Tietze and C. Schenk, Halbleiter-Schaltungstechnik (German), 11th edition, Springer 1999, Chapter 6.5.2</p>
 <p>The output of the <code>triggeredSampler</code> shows the achieved hysteresis voltage levels.</p>
 </html>"),

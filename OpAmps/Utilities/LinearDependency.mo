@@ -8,5 +8,9 @@ equation
   annotation (Icon(graphics={Text(
           extent={{-100,20},{100,-20}},
           textColor={0,0,255},
-          textString="%y0*(1+%k)")}));
+          textString="%y0*(1+%k)")}), Documentation(info="<html>
+<p>
+Just a little helper for the StrainGaugeFullBridge to calculate actual resistances.
+</p>
+</html>"));
 end LinearDependency;

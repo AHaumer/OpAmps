@@ -129,7 +129,7 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>
-Such amplifiers - built from 3 OpAmps - are used to amplify signal from sensors with high impedance 
+Such amplifiers - built from 3 OpAmps - are used to amplify signals from sensors with low voltage ouput, like straing gauges or temperature sensors.
 </p>
 </html>"));
 end InstrumentationAmplifier;

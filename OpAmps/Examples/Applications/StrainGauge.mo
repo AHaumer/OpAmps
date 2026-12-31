@@ -47,7 +47,7 @@ equation
       Tolerance=1e-06),
     Documentation(info="<html>
 <p>
-Demonstration how an instrumentation amplifier amplifies the small differential output voltage of a strain gauge full bridge. 
+Demonstration how to use an instrumentation amplifier to amplify the small differential output voltage of a strain gauge full bridge. 
 </p>
 <h4>Note:</h4>
 <p>

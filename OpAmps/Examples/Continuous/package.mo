@@ -1,4 +1,5 @@
 within OpAmps.Examples;
-package Linear
+package Continuous
   extends Modelica.Icons.ExamplesPackage;
-end Linear;
+
+end Continuous;
