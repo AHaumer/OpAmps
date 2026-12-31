@@ -5,7 +5,7 @@ model Pt100 "Temperature dependent electrical resistor"
   parameter SI.Temperature T_ref(displayUnit="degC")=273.15 "Reference temperature";
   parameter SI.LinearTemperatureCoefficient alpha=3.9083e-3
     "Linear temperature coefficient of resistance";
-  parameter SI.QuadraticTemperatureCoefficient beta=5.775e-7
+  parameter SI.QuadraticTemperatureCoefficient beta=-5.775e-7
     "Quadratic temperature coefficient of resistance";
   extends Modelica.Electrical.Analog.Interfaces.OnePort;
   extends Modelica.Electrical.Analog.Interfaces.ConditionalHeatPort(T=T_ref);
