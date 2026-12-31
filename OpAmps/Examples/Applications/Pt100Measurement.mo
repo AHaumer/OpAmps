@@ -50,7 +50,10 @@ equation
     annotation (Line(points={{60,-20},{70,-20},{70,-10}}, color={0,0,255}));
   connect(currentSupply2.p, pt100.n)
     annotation (Line(points={{40,-20},{-20,-20},{-20,-10}}, color={0,0,255}));
-  annotation (Documentation(info="<html>
+  annotation (    experiment(
+      StopTime=1.0,
+      Interval=0.002,
+      Tolerance=1e-06),Documentation(info="<html>
 <p>
 Demonstration how to use an instrumentation amplifier to amplify the small voltage drop across a Pt100 temperature sensor.<br>
 To impress a constant current through the Pt100 - independent of resistance dependent on temperature - a ConstantCurrent - source is used.
