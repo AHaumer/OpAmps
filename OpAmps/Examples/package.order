@@ -11,6 +11,7 @@ HighPass
 VoltageFollower
 DifferentialAmplifier
 ControlCircuit
+DemoAntoniou
 LCOscillator
 Comparator
 SchmittTrigger

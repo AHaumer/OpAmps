@@ -4,6 +4,12 @@ extends Modelica.Icons.ReleaseNotes;
 
 annotation (Documentation(info="<html>
 
+<h5>Version 3.x.x, 202x-xx-xx</h5>
+<ul>
+<li>Added some OpAmp parameter sets</li>
+<li>Added the Antoniou circuit (GIC, simulated inductor)</li>
+</ul>
+
 <h5>Version 3.0.0, 2026-12-30</h5>
 <ul>
 <li>Naming of parameter open-loop amplification changed to A_OL</li>
