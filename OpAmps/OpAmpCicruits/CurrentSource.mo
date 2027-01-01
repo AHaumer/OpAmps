@@ -1,5 +1,5 @@
 within OpAmps.OpAmpCicruits;
-model CurrentSource "Constant current for Pt100 measurement"
+model CurrentSource "Constant current for Pt100 or Hall sensor"
   extends Modelica.Electrical.Analog.Interfaces.TwoPin;
   parameter DataRecords.OpAmpData opAmpData
     annotation (choicesAllMatching=true, Placement(transformation(extent={{-10,80},{10,100}})));
@@ -83,7 +83,7 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>
-This is a current source to be used on Pt100 temperature measurements.<br>
+This is a current source to be used to feed Pt100 or Hall sensors.<br>
 The OpAmp controls his output such way, that the differential input voltage is nearly zero.<br>
 The differential input voltage is the difference between the voltage drop of the output current (coming back at the other connector from the Pt100) 
 across the reference resistor and the reference voltage. Therefore the output current applied to the Pt100 is constant.
